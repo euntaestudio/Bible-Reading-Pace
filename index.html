@@ -13,11 +13,11 @@
 <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141a26" media="(prefers-color-scheme: dark)">
 <title>Bible Reading Pace</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ls:.2em;--bg:#f2f4f7;--surf:#fff;--ink:#1d1d1f;--mute:#8a919c;--line:#dde1e8;--acc:#2f5d8a;--acc2:#b5832f;--on:#fff;--track:#e3e7ee;--bur:#7a1f36;--selbg:#e6eef7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a26;--surf:#1d2535;--ink:#e6eaf2;--mute:#8e97a8;--line:#2e3849;--acc:#6fa3d8;--acc2:#d9a94f;--on:#10151f;--track:#2a3446;--bur:#b04a63;--selbg:#27344a}}
-:root[data-theme="dark"]{--bg:#141a26;--surf:#1d2535;--ink:#e6eaf2;--mute:#8e97a8;--line:#2e3849;--acc:#6fa3d8;--acc2:#d9a94f;--on:#10151f;--track:#2a3446;--bur:#b04a63;--selbg:#27344a}
+:root{--ls:.2em;--bg:#F7F6F3;--surf:#fff;--ink:#1D1D1F;--mute:#6B6A6F;--line:#E6E4DF;--acc:#2F5D50;--acc2:#b5832f;--on:#fff;--track:#E6E4DF;--bur:#8C2333;--selbg:#ECEAE5;--line2:#CFCBC3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a26;--surf:#1d2535;--ink:#e6eaf2;--mute:#8e97a8;--line:#2e3849;--acc:#6fa3d8;--acc2:#d9a94f;--on:#10151f;--track:#2a3446;--bur:#b04a63;--selbg:#27344a;--line2:#3a4558}}
+:root[data-theme="dark"]{--bg:#141a26;--surf:#1d2535;--ink:#e6eaf2;--mute:#8e97a8;--line:#2e3849;--acc:#6fa3d8;--acc2:#d9a94f;--on:#10151f;--track:#2a3446;--bur:#b04a63;--selbg:#27344a;--line2:#3a4558}
 html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-y:scroll}#vp,#vs,#vq{padding-top:60px}.set{padding:0 20px}.set summary{padding:14px 0;justify-content:space-between;align-items:center;font-weight:400;gap:10px}.set summary span{color:var(--mute);font-size:14px}.set summary b{font-weight:400;margin-left:auto;font-size:15px;margin-right:calc(-1*var(--ls))}.set summary span,.set summary b,.so button{letter-spacing:var(--ls)}.set details{border:0;margin-left:0}.srow+details{border-top:1px solid var(--line)}.set details+details{border-top:1px solid var(--line)}.chv{width:14px;height:14px;color:var(--mute);transition:transform .2s}details[open]>summary .chv{transform:rotate(180deg)}.so{padding:0 0 8px 14px;border-left:2px solid var(--line);margin:0 0 10px 2px}.so button{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);padding:10px 4px 10px 12px;cursor:pointer;text-align:left}.so button svg{width:18px;height:18px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:none}.so button[aria-pressed=true]{color:var(--acc);font-weight:500;background:var(--selbg);border-radius:10px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Noto Sans KR",system-ui,sans-serif}
@@ -355,56 +355,293 @@ html,body,*{touch-action:manipulation}
 .sum.qnow>.qtile{align-self:flex-start;margin-top:0}
 /* ver 0.84: 진행률 카드 세 줄의 가운데 = 도넛 가운데 */
 .sum:not(.qnow) .stats,body:has(#sw[aria-checked=false]) .sum:not(.qnow) .stats{align-self:center!important;padding-top:0!important;margin-top:0!important}
+/* ===== ver 0.99 세이지 확정 화면 (라인 스타일, 2026.12.18) ===== */
+.lt{font-family:"Inter","Noto Sans KR",system-ui,sans-serif}
+html[lang=en] body{font-family:"Inter","Noto Sans KR",system-ui,sans-serif}
+.cv{width:16px;height:16px;flex:none;vertical-align:-5.2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* 머리줄: 탭 영어 이름 (모든 탭 같은 자리·높이) */
+#vp,#vs,#vq,#vc,#vl{padding-top:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;min-height:43px;padding-bottom:6px;border-bottom:1px solid var(--ink);margin:0 8px}
+.hd .hn{font:400 15px/1.5 "Inter",system-ui,sans-serif;letter-spacing:2px;color:var(--ink)}
+.hd .hr{font-size:12px;line-height:1.5;color:var(--mute)}
+/* 하단 탭 바 */
+.tabs{height:56px;border-radius:28px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-content:stretch;border:1px solid rgba(29,29,31,.1);box-shadow:none;background:rgba(247,246,243,var(--ba,.5))}
+.tabs button{width:auto;height:56px;border-radius:0;color:#A3A2A7}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs svg{width:22px;height:22px;stroke-width:1.5}
+/* 맨 위로 */
+.top{background:var(--bg);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.top svg{width:20px;height:20px}
+/* ── 여정 ── */
+.jh{padding:0 8px}
+.jh .hd{margin:0}
+.jpw{position:relative}
+.jpn{border:0;background:none;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;line-height:1.5;color:var(--mute);cursor:pointer}
+.jpn1{cursor:default}
+.jpn .cv{vertical-align:0;transform:translateY(2px)}
+.jpw .qmenu{left:auto;right:0;top:calc(100% + 2px)}
+.jnone{margin:36px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
+.jgr{margin-top:36px;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center}
+.j1{grid-column:1;grid-row:1;text-align:center;font-size:12px;line-height:1.5;letter-spacing:2px;color:var(--mute);padding-left:2px;transform:translateY(.5px)}
+.j2{grid-column:2;grid-row:1;font-size:18px;line-height:1.5;color:var(--bur);min-height:27px}
+.j3{grid-column:1;grid-row:2;text-align:center;font-size:35px;line-height:1;font-weight:400;transform:translateY(1.5px)}
+.j4{grid-column:2;grid-row:2;margin:0;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:2px;color:var(--ink)}
+.j4>span{display:block;margin-top:6px}
+html[lang=en] .j4{letter-spacing:0}
+.j5{grid-column:1;grid-row:3;align-self:start;margin-top:6px;text-align:center;font-size:12px;line-height:1.5;color:var(--mute);padding-left:2px;white-space:nowrap;transform:translateY(1px)}
+.j6{grid-column:2;grid-row:3;margin-top:6px;font-size:12px;line-height:1.5;color:var(--mute);min-height:18px}
+.jbar{margin-top:24px;height:1px;background:var(--line);position:relative}
+.jbar i{position:absolute;left:0;top:0;height:1px;background:var(--acc)}
+.jnum{margin-top:6px;display:flex;justify-content:space-between;font-size:12px;line-height:1.5;color:var(--mute)}
+.jgw{display:flex;justify-content:flex-end;margin-top:6px}
+.jgo{border:0;background:none;padding:0;height:36px;font:inherit;font-size:12px;line-height:1.5;color:var(--acc);cursor:pointer}
+.jgo.off{color:var(--mute);cursor:default}
+#vq .js{margin-top:28px}
+#vq .jl{margin:0;display:flex;align-items:flex-start;gap:8px;min-height:40px;padding:0 0 6px;border-bottom:2px solid var(--ink);font:inherit}
+#vq .jl h2{margin:4px 0 0;font-size:18px;line-height:1.5;font-weight:700;letter-spacing:2px;color:var(--ink)}
+html[lang=en] #vq .jl h2{letter-spacing:0}
+#vq .jl>.je{margin-top:4px;font-style:normal;font-size:18px;line-height:1.5;color:var(--mute)}
+#vq .jjp{margin-left:auto;width:44px;height:32px;border:0;border-radius:0;background:none;padding:0;display:flex;align-items:center;justify-content:flex-end;color:var(--mute);transform:none;align-self:flex-start}
+#vq .jjp::before{display:none}
+#vq .jjp .cv{width:16px;height:16px;vertical-align:0;transform:translateY(5px)}
+.jy{font-size:12px;line-height:1.5;color:var(--mute);padding:10px 0 4px}
+.jg{border:0;border-top:1px solid var(--line);margin:0}
+.jg>summary{list-style:none;height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--ink)}
+.jg>summary::-webkit-details-marker{display:none}
+.jg>summary>span{font-size:15px;line-height:1.5;font-weight:500;letter-spacing:1px}
+.jg .jcv{color:var(--mute);display:inline-flex}
+.jg .jcv .cv{transform:translateY(3.5px)}
+.jg[open] .jcv .cv{transform:translateY(3.5px) rotate(180deg)}
+.jr{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:61px;border-top:1px solid var(--line)}
+.jr.nx{border-top-color:transparent;box-shadow:inset 0 0 0 1.5px var(--acc);margin:0 -12px;padding:0 12px;border-radius:8px}
+.jr.nx+.jr{border-top-color:transparent}
+.jdt{display:flex;flex-direction:column;align-items:flex-start}
+.jdt b{font-size:18px;line-height:1.2;font-weight:500;color:var(--ink)}
+.jr.nx .jdt b{color:var(--acc)}
+.jdt span{font-size:12px;line-height:1.2;color:var(--mute)}
+.jdt span.sun{color:var(--bur)}
+.jps{min-width:0}
+.jdy{display:block;font-size:12px;line-height:1.5;color:var(--mute)}
+.jtg.n{color:var(--acc)}
+.jpl{display:block;font-size:15px;line-height:1.5;color:var(--ink)}
+.jr.done .jpl{color:var(--mute)}
+.jc{width:44px;height:44px;border:0;border-radius:0;background:none;padding:0;display:flex;align-items:center;justify-content:flex-end;cursor:pointer}
+.jc svg{width:25px;height:25px;opacity:1}
+.jc circle{fill:none;stroke:#A3A2A7;stroke-width:1.5}
+.jc path{fill:none;stroke:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jc[aria-pressed=true] circle{fill:var(--acc);stroke:var(--acc)}
+.jc[aria-pressed=true] path{stroke:var(--bg)}
+.jmo{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:44px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}
+.jmo .cv{vertical-align:0;transform:translateY(1px)}
+/* ── 책장 ── */
+#vp{padding-left:8px;padding-right:8px}
+#vp .hd{margin:0}
+.bsh{display:flex;align-items:flex-end;justify-content:space-between;margin-top:30px}
+.bsh h1{margin:0;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:2px}
+html[lang=en] .bsh h1{letter-spacing:0}
+.bsp{font-size:35px;line-height:1;font-weight:300;color:var(--acc)}
+.bsb{margin-top:20px}
+.bst{display:grid;grid-template-columns:1fr 1fr;margin:20px -12px 0}
+.bst>div{display:flex;justify-content:space-between;align-items:baseline;padding:0 12px}
+.bst>div+div{border-left:1px solid var(--line)}
+.bsl{font-size:20px;line-height:1.2;font-weight:400;color:var(--mute)}
+.bst b{display:block;text-align:right;font-size:20px;line-height:1.2;font-weight:500;color:var(--ink)}
+.bst small{display:block;text-align:right;font-size:12px;line-height:1.5;color:var(--mute);margin-top:6px}
+.bgw{display:flex;justify-content:flex-end;margin-top:12px}
+#vp .bgo{margin:0;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--acc);cursor:pointer}
+#vp .bgo span{color:var(--acc)!important}
+#vp .bgo .cv{transform:translateY(2px)}
+#vp .bgo.off,#vp .bgo.off span{color:var(--mute)!important;cursor:default}
+#vp .bsec{margin-top:12px}
+#vp .bsec+.bsec{margin-top:28px}
+#vp .jl{margin:0;display:flex;align-items:baseline;gap:8px;padding:0 0 6px;border-bottom:2px solid var(--ink);font:inherit;min-height:0}
+#vp .jl h2{margin:0;font-size:18px;line-height:1.5;font-weight:700;letter-spacing:2px;color:var(--ink)}
+html[lang=en] #vp .jl h2{letter-spacing:0}
+#vp .jl>.je{font-style:normal;font-size:18px!important;line-height:1.5;color:var(--mute);font-weight:400!important;letter-spacing:0!important;margin:0}
+#vp .jl>.bcn{margin-left:auto;font-size:12px!important;line-height:1.5!important;font-weight:400!important;color:var(--mute)}
+#vp details.bk{margin:0;padding:0;border:0;border-top:1px solid var(--line)}
+#vp details.bk>summary{list-style:none;display:grid!important;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;min-height:56px;padding:0;gap:0;cursor:pointer;font-size:15px!important;letter-spacing:0!important;font-weight:400!important}
+#vp details.bk>summary::-webkit-details-marker{display:none}
+#vp details.bk>summary .k{width:auto;margin:0;font-size:12px!important;line-height:1.5!important;font-weight:400!important;letter-spacing:1px!important;color:var(--mute)}
+#vp .bn b{font-size:15px;line-height:1.5;font-weight:500;color:var(--ink)}
+#vp .bn i{font-style:normal;font-size:12px;line-height:1.5;color:var(--mute);margin-left:6px}
+#vp details.bk>summary .meta{font-size:12px!important;line-height:1.5!important;font-weight:400!important;color:var(--mute);margin:0}
+#vp details.bk>summary .meta.on{color:var(--acc)}
+#vp .bkb{display:none;margin:-6px 0 0 36px;height:1px;background:var(--line);position:relative}
+#vp details.bk[open] .bkb{display:block}
+#vp .bkb i{position:absolute;left:0;top:0;height:1px;background:var(--acc)}
+#vp details.bk .body{margin:0;padding:6px 0 20px}
+#vp .grid{display:grid;grid-template-columns:repeat(5,58px);justify-content:space-between;gap:12px 0;margin:0}
+#vp .grid .c{width:58px;height:58px;aspect-ratio:auto;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#vp .grid .c span,#vp .grid .c s{line-height:1.4!important;font-weight:500!important;letter-spacing:0!important}
+#vp .grid .c i{line-height:1.4!important;margin:0;color:var(--mute)}
+#vp .grid .c[aria-pressed=true]{background:transparent;border-color:var(--acc);color:var(--acc)}
+#vp .grid .c[aria-pressed=true] i{color:var(--acc);opacity:1}
+#vp .all{color:var(--acc)}
+#vp .bkf{display:flex;align-items:center;gap:16px;margin-top:12px}
+#vp .bkf .cnt{margin:0 auto 0 0;text-align:left}
+#vp .bkf .all{margin:0;padding:0;min-height:36px}
+/* ── 달력 ── */
+#vc{padding-left:8px;padding-right:8px}
+#vc .hd{margin:0}
+.hlk{border:0;background:none;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;line-height:1.5;color:var(--mute);cursor:pointer}
+.cmh{display:flex;justify-content:space-between;align-items:center;margin:30px 0 24px}
+.cmt{border:0;background:none;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink);font:inherit}
+.cmt>span{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:2px}
+html[lang=en] .cmt>span{letter-spacing:0}
+.cmv{display:inline-flex;color:var(--mute)}
+.cmv .cv{vertical-align:0;transform:translateY(3.5px)}
+.cnv{display:flex;margin:-4px 0}
+.ib{border:0;background:none;padding:0;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cnv .ib+.ib{justify-content:flex-end}
+.cnv .ib:first-child{justify-content:flex-end}
+#vc .wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:0;padding-bottom:8px}
+#vc .wd div{padding:0;font-family:"Inter","Noto Sans KR",sans-serif;font-size:12px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:1px!important;text-transform:uppercase;color:var(--mute)}
+#vc .wd div.su{color:var(--bur)}
+#vc .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:56px;gap:0}
+#vc .d{position:relative;border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;padding:0;margin:0;display:flex;align-items:center;justify-content:center;cursor:pointer;aspect-ratio:auto;height:56px;min-height:0;font-family:"Inter","Noto Sans KR",sans-serif;font-weight:400!important;color:var(--ink)}
+#vc .d::before{display:none}
+#vc .d.su{color:var(--bur)}
+#vc #cal .d .n{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;text-indent:0;box-shadow:none}
+#vc #cal .d.mk .n{border:1.5px solid var(--acc)}
+#vc #cal .d.today .n{background:var(--acc);color:#fff;font-weight:600;border:0}
+#vc .d svg{display:none}
+#vc .calh{margin:20px 0 0;text-align:left;font-size:12px!important;line-height:1.5!important;font-weight:400!important;color:var(--mute);text-wrap:wrap}
+/* 연도·달 고르기 창 */
+.ymh{display:flex;align-items:center;justify-content:space-between;margin-top:-4px}
+.ymh b{font-size:18px;line-height:1.5;font-weight:500}
+.ymh .ib:first-child{justify-content:flex-start}
+.ymh .ib:last-child{justify-content:flex-end}
+.mgrid .pk-i{border:1px solid var(--line);background:transparent}
+.pk-i[aria-pressed=true]{background:transparent;border-color:var(--acc);color:var(--acc)}
+/* ── 읽기 계획 ── */
+#vl{padding-left:8px;padding-right:8px;margin-top:0}
+#vlm .hd{margin:0}
+#padd{display:none!important}
+#vf{margin-top:-44px}
+.pnew{color:var(--acc)}
+.pnew svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#vlm .go{margin-top:30px}
+#pcs .psc.pl2{background:transparent;border:0;border-radius:0;box-shadow:none;padding:24px 0 0;margin:0}
+#pcs .psc.pl2+.psc.pl2{margin-top:30px;border-top:1px solid var(--line2);padding-top:30px}
+#pcs .psc.pl2.drag{background:var(--bg)}
+.pth2{display:flex;align-items:center;gap:10px}
+.pno{font-size:15px;line-height:1.2;letter-spacing:1px;color:var(--mute)}
+.pth2 h2{margin:0;flex:1;min-width:0;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:1px;color:var(--ink)}
+html[lang=en] .pth2 h2{letter-spacing:0}
+.pchip{flex:none;width:90px;height:26px;border-radius:13px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:12px;line-height:1.2;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pchip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pth2 .grip{width:32px;height:32px;margin-right:-6px;color:var(--mute)}
+.pth2 .grip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.pdl{display:grid;grid-template-columns:48px minmax(0,1fr);row-gap:4px;margin:14px 0 16px}
+html[lang=en] .pdl{grid-template-columns:80px minmax(0,1fr)}
+.pdl dt{font-size:12px;line-height:1.8;color:var(--mute)}
+.pdl dd{margin:0;font-size:15px;line-height:1.5;color:var(--ink);font-family:"Inter","Noto Sans KR",sans-serif}
+.pdl .pdm{color:var(--mute)}
+.pbar{height:2px;background:var(--line);position:relative;overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.pbar.off i{background:var(--mute)}
+.pst{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;line-height:1.5;color:var(--mute)}
+.pst .on{color:var(--acc)}
+.pft{display:flex;justify-content:flex-end;align-items:center;margin-top:4px}
+.pft>div{display:flex;align-items:center;gap:12px}
+.pft i{width:1px;height:12px;background:var(--line)}
+.plk{border:0;background:none;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;line-height:1.5;color:var(--acc);cursor:pointer}
+.plk.del{color:var(--bur)}
+.plk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* ── 설정 ── */
+#vs{padding-left:8px;padding-right:8px}
+#vs .hd{margin:0}
+#vs .fcard.set{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
+#vs .sh{margin:30px 0 0!important;display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--line2);color:var(--ink)}
+#vs .sh::after{content:attr(data-e);font:400 12px/1.5 "Inter",sans-serif;letter-spacing:1px;color:var(--mute)}
+html[lang=en] #vs .sh::after{display:none}
+#vs .set .srow,#vs .set details{border-top:1px solid var(--line)}
+#vs .set .sh+.srow,#vs .set .sh+details,#vs .set .sh+div>.srow:first-child{border-top:0}
+#vs .srow,#vs .set summary{min-height:52px;padding:0;gap:12px}
+#vs .srow.slr{padding:14px 0 12px}
+#vs .srow>span,#vs .srow u,#vs .set summary>span,#vs .set summary u{font-weight:400!important;letter-spacing:0!important;color:var(--ink)}
+#vs .srow b,#vs .set summary b{font-weight:400!important;color:var(--mute)}
+#vs .chv{color:#A3A2A7;width:16px;height:16px;top:0}
+#vs #scv .chv{transform:none}
+#vs [data-rst] u{color:var(--bur)}
+#vs .swc{width:50px;height:30px;border-radius:15px}
+#vs .swc::after{top:3px;left:3px;width:24px;height:24px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+#vs .swc[aria-checked=true]::after{transform:translateX(20px)}
+#vs .so{border-left-color:var(--line)}
+#vs .verf{text-align:center;padding:28px 0 0;margin:0;font:400 12px/1.5 "Inter",sans-serif;color:#A3A2A7}
+/* ── 팝업: 아래에서 올라오는 창 (오늘의 말씀 · 초기화) ── */
+.pop.sh2{place-items:end center;padding:0;align-items:end}
+.pop.sh2 .card{width:min(100%,520px);max-width:none;margin:0;border:0;border-radius:24px 24px 0 0;background:var(--bg);padding:10px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align:left;box-shadow:none;max-height:92vh;overflow:auto;transition:transform .2s}
+.grab{display:block;width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+.shd{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px;border-bottom:1px solid var(--ink)}
+.shd>span:first-child{font-size:12px;line-height:1.5;letter-spacing:2px;color:var(--ink)}
+.shd .rsh{color:var(--bur)!important}
+#pop .pdate{font-size:12px!important;line-height:1.5!important;color:var(--mute);margin:0;white-space:pre}
+#pop .vt{margin:24px 0 0;font-size:20px!important;line-height:1.5!important;font-weight:500!important;letter-spacing:1px!important;word-break:keep-all;color:var(--ink);text-align:left}
+html[lang=en] #pop .vt{letter-spacing:0!important}
+#pop .ve{margin:14px 0 0;font-size:15px!important;line-height:1.5!important;font-weight:400!important;letter-spacing:0!important;word-break:keep-all;color:var(--mute);text-align:left}
+#pop .ve:empty{display:none}
+.sft{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+#pop .vr{margin:0;font-size:12px!important;line-height:1.8!important;font-weight:400!important;letter-spacing:0!important;color:var(--mute);text-align:left}
+#pop .cross{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--bur);display:flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer}
+#pop .cross svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#pop .cross.fill svg{fill:currentColor}
+.rsq{margin:24px 0 0;font-size:20px;line-height:1.5;font-weight:700;color:var(--ink)}
+.rsb{word-break:keep-all;margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
+.sbtn{display:block;width:100%;height:50px;margin-top:8px;border:0;border-radius:25px;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.sbtn.dng{margin-top:28px;background:var(--bur);color:#fff;font-weight:500}
 </style>
 </head>
 <body>
 <main>
-<nav class="tabs" role="tablist"><button role="tab" id="tq" aria-selected="true" aria-label="여정"><svg class="sq" viewBox="0 0 24 24" aria-hidden="true"><path class="fl2" d="M12 7.2C10.2 5.7 7.6 5 4 5v13c3.6 0 6.2.7 8 2.2z"/><path d="M12 7.2C10.2 5.7 7.6 5 4 5v13c3.6 0 6.2.7 8 2.2 1.8-1.5 4.4-2.2 8-2.2V5c-3.6 0-6.2.7-8 2.2zM12 7.2v13"/></svg></button><button role="tab" id="tp" aria-selected="false" aria-label="책장"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="8" opacity=".35"/><path class="ring" d="M12 4A8 8 0 0 1 16.7 18.47"/></svg></button><button role="tab" id="tc" aria-selected="false" aria-label="달력"><svg class="sq" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><rect class="fl" x="3.5" y="5" width="17" height="5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button role="tab" id="tl" aria-selected="false" aria-label="읽기 계획"><svg class="sq" viewBox="0 0 24 24" aria-hidden="true"><path class="fl2" d="M6 4h12.5l-3 4.25 3 4.25H6z"/><path d="M6 21V3.5M6 4h12.5l-3 4.25 3 4.25H6"/></svg></button><button role="tab" id="ts" aria-selected="false" aria-label="설정"><svg class="sq gr" viewBox="0 0 24 24" aria-hidden="true"><path style="stroke-linejoin:round;stroke-linecap:round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" transform="translate(1.1 1.1) scale(.9)"/><circle class="gc" cx="12" cy="12" r="2.7"/></svg></button></nav>
+<nav class="tabs" role="tablist"><button role="tab" id="tq" aria-selected="true" aria-label="여정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></button><button role="tab" id="tp" aria-selected="false" aria-label="책장"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 7.5 7.5" stroke-width="2.6"/></svg></button><button role="tab" id="tc" aria-selected="false" aria-label="달력"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></button><button role="tab" id="tl" aria-selected="false" aria-label="읽기 계획"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4.5M6 5h11l-2 3.5 2 3.5H6"/></svg></button><button role="tab" id="ts" aria-selected="false" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2L18 18M6 18l1.8-1.8M16.2 7.8L18 6"/></svg></button></nav>
 <div id="vp" hidden>
-<section class="sum" aria-live="polite">
- <div class="donut"><svg width="132" height="132" viewBox="0 0 132 132"><circle class="t" cx="66" cy="66" r="58"/><circle class="v" id="arc" cx="66" cy="66" r="58" stroke-dasharray="0 999"/></svg><div class="pct" id="pct">0%</div></div>
- <div class="stats"><div class="ttl" data-t="ttl">진행률</div><div id="stats"></div></div>
-</section>
-<div class="tg qtg"><button class="qgo" id="pgo"><span data-t="pgo">지금 읽는 곳으로</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button id="sw" role="switch" aria-checked="true" hidden></button></div>
+<div class="hd"><span class="hn">BOOKSHELF</span><span class="hr lt" id="pall"></span></div>
+<div class="bs" aria-live="polite"><div class="bsh"><h1 data-t="ttl">진행률</h1><span class="bsp lt" id="bpct">0%</span></div><div class="jbar bsb"><i id="arc"></i></div>
+<div class="bst"><div><span class="bsl" data-t="ot2"></span><span><b class="lt" id="bpo"></b><small class="lt" id="pco"></small></span></div><div><span class="bsl" data-t="nt2"></span><span><b class="lt" id="bpn"></b><small class="lt" id="pcn"></small></span></div></div></div>
+<div class="bgw"><button class="qgo bgo" id="pgo"><span data-t="pgo">지금 읽는 곳으로</span><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button id="sw" role="switch" aria-checked="true" hidden></button></div>
 <div id="list"></div>
 <p class="note" data-t="note">진행률은 절 수 기준이며, 절 수는 ESV 구분을 따릅니다. 새번역과는 일부 다를 수 있습니다.</p>
 </div>
 <div id="vc" hidden>
-<button class="yr" id="yr" aria-haspopup="dialog"><span id="yt"></span><svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
-<div class="mh"><button class="nav" id="pm" aria-label="이전 달"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button><button class="mb" id="mt" aria-haspopup="dialog"></button><button class="nav" id="nm" aria-label="다음 달"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button></div>
+<div class="hd"><span class="hn">CALENDAR</span><button class="hlk lt" id="yr" aria-haspopup="dialog"><span id="yt"></span></button></div>
+<div class="cmh"><button class="cmt" id="mt" aria-haspopup="dialog"></button><span class="cnv"><button class="ib" id="pm" aria-label="이전 달"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg></button><button class="ib" id="nm" aria-label="다음 달"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button></span></div>
 <div class="wd" id="wd"></div>
 <div class="cal" id="cal"></div>
 <p class="fnote calh" data-t="cal_hint"></p>
 </div>
 <div id="vs" hidden>
+<div class="hd"><span class="hn">SETTINGS</span></div>
 <div class="fcard set">
-<h4 class="sh" data-t="g_acc"></h4>
+<h4 class="sh" data-t="g_acc" data-e="ACCOUNT"></h4>
 <button class="srow lk" data-wip><span><u data-t="r_me"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-wip><span><u data-t="r_sub"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
-<h4 class="sh" data-t="g_bib"></h4>
+<h4 class="sh" data-t="g_bib" data-e="BIBLE"></h4>
 <details id="sdv"><summary><span data-t="s_ver">버전</span><b id="svv"></b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
 <div class="so" id="so-v"></div></details><details id="sdvd"><summary><span data-t="s_votd"></span><b id="svd"></b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="vdb"><div class="seg eq" id="vdn"><button class="w2" data-vd="1"><span class="sl" data-t="vd1"></span></button><button class="w2" data-vd="2"><span class="sl" data-t="vd2"></span></button></div><div class="so" id="so-v2"></div></div></details><details id="sesv"><summary><span data-t="r_esv"></span><b id="esvv"></b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="esvb"><div class="esvf"><input id="esvk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Passphrase" data-ph="esv_ph"></div><div class="esvr"><button id="esvs" data-t="esv_save"></button><button id="esvt" data-t="esv_test"></button><button id="esvc" data-t="esv_clear"></button></div><p id="esvm" class="esvm" aria-live="polite"></p><div class="esvr esvx"><button id="esvx" data-t="esv_vc"></button><button id="esvcp" data-t="esv_copy" hidden></button></div><pre id="esvo" class="esvo" hidden></pre><p class="esvn" data-t="esv_note"></p></div></details>
-<h4 class="sh" data-t="g_plan"></h4>
+<h4 class="sh" data-t="g_plan" data-e="LINKING"></h4>
 <div class="srow"><span><u data-t="r_link"></u></span><button class="swc" id="slk" data-st="link" role="switch" aria-checked="true"></button></div>
-<h4 class="sh" data-t="g_disp"></h4>
+<h4 class="sh" data-t="g_disp" data-e="DISPLAY"></h4>
 <details id="sdt"><summary><span data-t="s_theme">테마</span><b id="stv">Light</b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
 <div class="so" id="so-t"><button data-theme="light" aria-pressed="true">Light<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button><button data-theme="dark" aria-pressed="false">Dark<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button></div></details><button class="srow lk" data-wip><span><u data-t="r_fsz"></u></span><b data-t="v_std"></b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="srow slr"><span><u data-t="r_bar"></u></span><b id="bav"></b><input type="range" id="bat" min="0" max="100" step="10" value="50" aria-labelledby="bal"></div>
 <button class="srow lk" id="scv"><span><u data-t="s_cv"></u></span><b id="scvv"></b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button>
-<h4 class="sh" data-t="g_noti"></h4>
+<h4 class="sh" data-t="g_noti" data-e="NOTIFICATIONS"></h4>
 <div class="srow"><span><u data-t="r_nrd"></u></span><button class="swc" id="snr" data-st="nr" role="switch" aria-checked="true"></button></div><div id="snsub"><button class="srow lk" data-wip><span><u data-t="r_nrep"></u></span><b data-t="v_daily"></b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-wip><span><u data-t="r_ntime"></u></span><b data-t="v_time"></b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><button class="srow lk" data-wip><span><u data-t="r_nvs"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="srow"><span><u data-t="r_bk"></u></span><button class="swc" id="sbk" data-st="bk" role="switch" aria-checked="true"></button></div>
-<h4 class="sh" data-t="g_reg"></h4>
+<h4 class="sh" data-t="g_reg" data-e="LANGUAGE &amp; REGION"></h4>
 <details id="sdl"><summary><span data-t="s_lang">언어</span><b id="slv">한국어</b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
 <div class="so" id="so-l"><button data-lang="ko" aria-pressed="true">한국어<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button><button data-lang="en" aria-pressed="false">English<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button></div></details>
 <details id="sdw"><summary><span data-t="r_wk"></span><b id="swv"></b><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
 <div class="so" id="so-w"><button data-wk="0" aria-pressed="true"><span data-t="v_sun"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button><button data-wk="1" aria-pressed="false"><span data-t="v_mon"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button></div></details>
-<h4 class="sh" data-t="g_data"></h4>
+<h4 class="sh" data-t="g_data" data-e="DATA"></h4>
 <button class="srow lk" data-exp><span><u data-t="r_exp"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-imp><span><u data-t="r_imp"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-wip><span><u data-t="r_sync"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-rst><span><u data-t="r_rst"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
-<h4 class="sh" data-t="g_app"></h4>
+<h4 class="sh" data-t="g_app" data-e="APP"></h4>
 <div class="srow sver"><span><u data-t="r_ver"></u></span><b id="appv"></b></div><button class="srow lk" data-upd><span><u data-t="r_upd"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-wip><span><u data-t="r_rate"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-ct><span><u data-t="r_ctc"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-priv><span><u data-t="r_priv"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><button class="srow lk" data-terms><span><u data-t="r_terms"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
-<div id="sdev" hidden><h4 class="sh" data-t="g_dev"></h4><button class="srow lk" data-bkt><span><u data-t="r_bkt"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="srow dch"><span><u data-t="r_dchk"></u></span><b id="dchd"></b></div><div class="dchb"><button class="chip" data-doff="-1" data-t="d_m1">−1일</button><button class="chip" data-doff="0" data-t="d_t0">오늘</button><button class="chip" data-doff="1" data-t="d_p1">+1일</button></div></div>
+<div id="sdev" hidden><h4 class="sh" data-t="g_dev" data-e="DEVELOPER"></h4><button class="srow lk" data-bkt><span><u data-t="r_bkt"></u></span><svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="srow dch"><span><u data-t="r_dchk"></u></span><b id="dchd"></b></div><div class="dchb"><button class="chip" data-doff="-1" data-t="d_m1">−1일</button><button class="chip" data-doff="0" data-t="d_t0">오늘</button><button class="chip" data-doff="1" data-t="d_p1">+1일</button></div></div>
 </div><input type="file" id="impf" accept="application/json" hidden><p class="verf" id="verf">© 2026 euntae studio. All rights reserved.</p></div>
 <div id="vq"><div id="qsel" class="qsel" hidden></div><div id="qcard"></div></div>
 <div id="vl" hidden>
-<div id="vlm"><button class="go" id="go" data-t="go">새 플랜 정하기</button>
+<div id="vlm"><div class="hd"><span class="hn">READING PLAN</span><button class="hlk pnew" id="pnew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="p_new"></span></button></div><button class="go" id="go" data-t="go">새 플랜 정하기</button>
 <div class="padd" id="padd" hidden><button class="nav" id="padb" aria-label="새 플랜 추가"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></div>
 <div id="pcs" hidden></div></div>
 <div id="vf" hidden><div class="fh"><button class="nav" id="fb" aria-label="뒤로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><span class="ftl" id="ftl">새 플랜 정하기</span></div>
@@ -424,7 +661,8 @@ html,body,*{touch-action:manipulation}
 </div><p class="fnote" data-t="fnote">플랜은 언제든 돌아와 수정할 수 있어요.</p></div></div>
 </main>
 <button class="top" id="top" aria-label="맨 위로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3.5M3.5 8 8 3.5 12.5 8"/></svg></button>
-<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pd"><div class="card"><div class="pdate" id="pd"></div><p class="vt" id="vt"></p><p class="ve" id="ve"></p><div class="vr" id="vr"></div><div class="ft"><button class="cross" id="cx" aria-label="읽음 표시"><svg viewBox="0 0 24 24"><path d="M9.5 1h5v6.5H21v5h-6.5V23h-5V12.5H3v-5h6.5z"/></svg></button></div></div></div>
+<div class="pop sh2" id="pop" role="dialog" aria-modal="true" aria-labelledby="pdh"><div class="card"><i class="grab"></i><div class="shd"><span class="lt" id="pdh">VERSE OF THE DAY</span><span class="pdate lt" id="pd"></span></div><p class="vt" id="vt"></p><p class="ve" id="ve"></p><div class="sft"><div class="vr" id="vr"></div><button class="cross" id="cx" aria-label="읽음 표시"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v6h6v4h-6v8h-4v-8H4V9h6z"/></svg></button></div></div></div>
+<div class="pop sh2" id="rsp" role="alertdialog" aria-modal="true" aria-labelledby="rsq"><div class="card"><i class="grab"></i><div class="shd"><span class="lt rsh">RESET</span></div><h2 class="rsq" id="rsq" data-t="rst_q"></h2><p class="rsb" id="rsb"></p><button class="sbtn dng" id="rsy" data-t="rst_ok"></button><button class="sbtn" id="rsn" data-t="cancel"></button></div></div>
 <div class="pop" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="card"><div class="pdate" id="pkt"></div><div id="pkb"></div></div></div>
 <div class="pop alert s" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cft"><div class="card"><p class="vt" id="cft" data-t="del_q">이 플랜을 삭제할까요?</p><div class="cfb"><button class="chip" id="cfn" data-t="cancel">취소</button><button class="chip dng" id="cfy" data-t="del">삭제</button></div></div></div>
 <div class="pop alert m vB" id="cvp" role="dialog" aria-modal="true" aria-labelledby="cvt"><div class="card"><button class="cvq" id="cvn" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="vt" id="cvt" data-t="s_cv"></p><p class="rcd" data-t="cv_d"></p><div id="cvo"></div><div class="cvf"><button class="cvok" id="cvy"><span data-t="rc_ok">적용</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button></div></div></div>
@@ -461,11 +699,11 @@ function range(a,z){let r={ch:0,vs:0,tc:0,tv:0};for(let b=a;b<z;b++){const s=boo
 function render(){
  const L=document.getElementById("list");let h="";
  [[tr("otf"),0,OT],[tr("ntf"),OT,66]].forEach(([name,a,z],t)=>{
-  h+=`<section id="sec${t}"><div class="lv1"><b class="ln">${name}</b><em class="le">${t?tr("ntfe"):tr("otfe")}</em><button class="jump" data-to="${1-t}" aria-label="${tr("jump",t?tr("otf"):tr("ntf"))}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t?'<path d="M3.5 10 8 5.5 12.5 10"/>':'<path d="M3.5 6 8 10.5 12.5 6"/>'}</svg></button><span id="t${t}"></span></div>`;
+  h+=`<section id="sec${t}" class="bsec"><div class="lv1 jl"><h2>${name}</h2>${(t?tr("ntfe"):tr("otfe"))?`<i class="je lt">${t?tr("ntfe"):tr("otfe")}</i>`:""}<span class="bcn lt" id="t${t}"></span></div>`;
   for(let b=a;b<z;b++){
    const [k,e,v]=D[b];
-   h+=`<details id="d${b}"><summary><span class="k">${String(b-a+1).padStart(2,"0")}</span> ${ST.lang==="en"?e:`${k} <span class="en">${e}</span>`}<span class="meta" id="m${b}"></span></summary>
-   <div class="body"><div><button class="all ta" data-all="${b}"></button><div class="grid">${v.map((n,c)=>`<button class="c" data-b="${b}" data-c="${c}" aria-pressed="false" aria-label="${ST.lang==="en"?e:k} ${c+1}"><span>${c+1}<s>${tr("chu")}</s></span><i>${n}${tr("vu")}</i></button>`).join("")}</div><div class="cnt" id="n${b}"></div><button class="all cl" data-close="${b}">${tr("close")}</button></div></div></details>`;
+   h+=`<details id="d${b}" class="bk"><summary><span class="k lt">${String(b-a+1).padStart(2,"0")}</span><span class="bn">${ST.lang==="en"?`<b>${e}</b>`:`<b>${k}</b><i class="lt">${e}</i>`}</span><span class="meta lt" id="m${b}"></span></summary><div class="bkb"><i id="bb${b}"></i></div>
+   <div class="body"><div><div class="grid">${v.map((n,c)=>`<button class="c" data-b="${b}" data-c="${c}" aria-pressed="false" aria-label="${ST.lang==="en"?e:k} ${c+1}"><span>${c+1}<s>${tr("chu")}</s></span><i>${n}${tr("vu")}</i></button>`).join("")}</div><div class="bkf"><span class="cnt" id="n${b}"></span><button class="all ta" data-all="${b}"></button><button class="all cl" data-close="${b}">${tr("close")}</button></div></div></div></details>`;
   }
  h+="</section>";
  });
@@ -474,17 +712,19 @@ function render(){
 function update(){
  document.querySelectorAll(".c").forEach(el=>el.setAttribute("aria-pressed",isOn(+el.dataset.b,+el.dataset.c)));
  for(let b=0;b<66;b++){const s=bookStat(b);
-  document.getElementById("m"+b).textContent=`${s.ch}/${s.tc}`;
+  const mm=document.getElementById("m"+b);mm.textContent=`${s.ch} / ${s.tc}`;mm.classList.toggle("on",s.ch>0);document.getElementById("bb"+b).style.width=(s.ch/s.tc*100)+"%";
   document.getElementById("n"+b).textContent=tr("cnt",s.tc,fmt(s.tv));
   document.getElementById("d"+b).classList.toggle("done",s.ch===s.tc);
   document.querySelector(`[data-all="${b}"]`).textContent=s.ch===s.tc?tr("clearall"):tr("markall");}
  const o=range(0,OT),n=range(OT,66),T={ch:o.ch+n.ch,vs:o.vs+n.vs,tc:o.tc+n.tc,tv:o.tv+n.tv};
- const p=T.vs/T.tv*100,C=2*Math.PI*58;
- document.getElementById("arc").setAttribute("stroke-dasharray",`${C*p/100} ${C}`);
- document.getElementById("pct").textContent=(p>=10||p===0?p.toFixed(p===0?0:1):p.toFixed(1))+"%";
- document.getElementById("stats").innerHTML=`<div class="pc">${tr("st1",(o.vs/o.tv*100).toFixed(1),(n.vs/n.tv*100).toFixed(1))}</div><div class="cs">${tr("st2",T.ch,fmt(T.tc),fmt(T.vs),fmt(T.tv))}</div>`;
- document.getElementById("t0").textContent=tr("chn",o.ch,o.tc);
- document.getElementById("t1").textContent=tr("chn",n.ch,n.tc);pgoUI();
+ const p=T.vs/T.tv*100,pf=x=>(x===0?"0.0":x.toFixed(1))+"%";
+ document.getElementById("arc").style.width=p+"%";
+ document.getElementById("bpct").textContent=pf(p);
+ document.getElementById("bpo").textContent=pf(o.vs/o.tv*100);document.getElementById("bpn").textContent=pf(n.vs/n.tv*100);
+ document.getElementById("pco").textContent=tr("jch",fmt(o.ch),fmt(o.tc));document.getElementById("pcn").textContent=tr("jch",fmt(n.ch),fmt(n.tc));
+ document.getElementById("pall").textContent=tr("jch",fmt(T.ch),fmt(T.tc));
+ document.getElementById("t0").textContent=tr("jch",fmt(o.ch),fmt(o.tc));
+ document.getElementById("t1").textContent=tr("jch",fmt(n.ch),fmt(n.tc));pgoUI();
 }
 document.getElementById("list").addEventListener("click",e=>{
  const j=e.target.closest(".jump");
@@ -518,7 +758,7 @@ const pad=n=>String(n).padStart(2,"0"),key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`
 const CHEV='<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
 const CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 1h5v6.5H21v5h-6.5V23h-5V12.5H3v-5h6.5z"/></svg>';
 function renderCal(){
- document.getElementById("yt").textContent=tr("yr",cy);document.getElementById("mt").innerHTML=mLab(cm)+CHEV;
+ document.getElementById("yt").textContent=cy;document.getElementById("mt").innerHTML=`<span>${mLab(cm)}</span><i class="cmv"><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></i>`;
  document.getElementById("wd").innerHTML=WD.map((_,i)=>`<div${(i+WSV())%7?"":' class="su"'}>${WD[(i+WSV())%7]}</div>`).join("");
  const first=(new Date(cy,cm,1).getDay()-WSV()+7)%7,days=new Date(cy,cm+1,0).getDate(),t=key(now.getFullYear(),now.getMonth(),now.getDate());
  let h="<div></div>".repeat(first);
@@ -553,7 +793,7 @@ function showV(){const v=VERSES[vi],p=PRIM[ST.lang],s2=vdGet(),tk=++vtk,vt=docum
  vText(p,v).then(t=>{if(tk===vtk)vt.textContent=t});
  if(s2)vText(s2,v).then(t=>{if(tk===vtk)ve.textContent=t});
  const rf=c=>VER[c].l==="ko"?v[0]:v[1];
- document.getElementById("vr").textContent=!s2?`${rf(p)} (${vName(p)})`:VER[p].l===VER[s2].l?`${rf(p)} (${vName(p)} · ${vName(s2)})`:`${rf(p)} (${vName(p)}) · ${rf(s2)} (${vName(s2)})`;
+ document.getElementById("vr").innerHTML=!s2?`${rf(p)} (${vName(p)})`:VER[p].l===VER[s2].l?`${rf(p)} (${vName(p)} · ${vName(s2)})`:`${rf(p)} (${vName(p)})<br><span class="lt">${rf(s2)} (${vName(s2)})</span>`;
  }
 function openDay(k){
  cur=k;const [y,m,d]=k.split("-").map(Number);
@@ -564,6 +804,15 @@ function openDay(k){
  pop.classList.add("on");cx.focus();
 }
 const closePop=()=>{pop.classList.remove("on");cur=null};
+/* 아래에서 올라오는 창: 손잡이 (위쪽 40px)를 잡고 아래로 내리면 닫힘 (tae-app-common 20번) */
+function sheetDrag(el,close){const c=el.querySelector(".card");let y0=null,dy=0;
+ c.addEventListener("touchstart",e=>{const t=e.touches[0],r=c.getBoundingClientRect();if(e.touches.length===1&&t.clientY-r.top<40){y0=t.clientY;dy=0;c.style.transition="none"}else y0=null},{passive:true});
+ c.addEventListener("touchmove",e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);c.style.transform=`translateY(${dy}px)`;e.preventDefault()},{passive:false});
+ c.addEventListener("touchend",()=>{if(y0===null)return;y0=null;c.style.transition="";c.style.transform="";if(dy>80)close()})}
+const rsp=document.getElementById("rsp"),closeRs=()=>rsp.classList.remove("on");
+sheetDrag(pop,()=>closePop());sheetDrag(rsp,closeRs);
+rsp.addEventListener("click",e=>{if(e.target===rsp)closeRs()});
+document.getElementById("rsn").onclick=closeRs;document.getElementById("rsy").onclick=()=>{closeRs();doReset()};
 cx.addEventListener("click",()=>{if(!cur)return;const k=cur;cur=null;
  if(M.has(k)){M.delete(k);cx.classList.remove("fill")}else{M.add(k);cx.classList.add("fill")}
  saveM();setTimeout(()=>{closePop();renderCal()},380)});
@@ -575,15 +824,19 @@ document.getElementById("nm").onclick=()=>{if(++cm>11){cm=0;cy++}renderCal()};
 const pk=document.getElementById("pk"),pkb=document.getElementById("pkb");
 const closePk=()=>pk.classList.remove("on");
 let PKX="c";
+let PKY=0;
+/* 달력: 연도·달 고르기 창 하나 ("12월 ⌄"과 "2026" 둘 다, 2026.12.18 Tae) */
+function pkYM(mv,yv){document.getElementById("pkt").textContent="";pkb.innerHTML=`<div class="ymh"><button class="ib" data-yd="-1" aria-label="${tr("prev_y")}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg></button><b class="lt">${tr("yr",PKY)}</b><button class="ib" data-yd="1" aria-label="${tr("next_y")}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button></div><div class="mgrid">`+MN.map((n,i)=>`<button class="pk-i" data-m="${i}" aria-pressed="${i===mv&&PKY===yv}">${ST.lang==="ko"?(i+1)+"월":n.slice(0,3)}</button>`).join("")+'</div>'}
 function openPk(kind,ctx){PKX=ctx||"c";const yv=PKX==="d"?dy:cy,mv=PKX==="d"?dm:cm;pk.style.zIndex=PKX==="d"?"30":"";
  document.getElementById("pkt").textContent=kind==="y"?"Year":"Month";
  if(kind==="y"){pkb.innerHTML='<div class="ylist" id="yl">'+Array.from({length:11},(_,i)=>2025+i).map(y=>`<button class="pk-i" data-y="${y}" aria-pressed="${y===yv}">${tr("yr",y)}</button>`).join("")+'</div>';
   pk.classList.add("on");const yl=document.getElementById("yl"),a=yl.querySelector("[aria-pressed=true]");if(a)yl.scrollTop=a.offsetTop-yl.clientHeight/2+a.offsetHeight/2}
+ else if(kind==="ym"){PKY=yv;pkYM(mv,yv);pk.classList.add("on")}
  else{pkb.innerHTML='<div class="mgrid">'+MN.map((n,i)=>`<button class="pk-i" data-m="${i}" aria-pressed="${i===mv}">${ST.lang==="ko"?(i+1)+"월":n.slice(0,3)}</button>`).join("")+'</div>';pk.classList.add("on")}
 }
-pk.addEventListener("click",e=>{if(e.target===pk){closePk();return}const b=e.target.closest(".pk-i");if(!b)return;if(PKX==="d"){if(b.dataset.y)dy=+b.dataset.y;else dm=+b.dataset.m;closePk();renderDp();return}if(b.dataset.y)cy=+b.dataset.y;else cm=+b.dataset.m;closePk();renderCal()});
-document.getElementById("yr").onclick=()=>openPk("y");
-document.getElementById("mt").onclick=()=>openPk("m");
+pk.addEventListener("click",e=>{if(e.target===pk){closePk();return}const yd=e.target.closest("[data-yd]");if(yd){PKY+=+yd.dataset.yd;pkYM(cm,cy);return}if(e.target.closest(".ymh")){const m=e.target.closest(".pk-i");if(!m)return}const b=e.target.closest(".pk-i");if(b&&b.dataset.m&&pkb.querySelector(".ymh")&&PKX!=="d"){cy=PKY;cm=+b.dataset.m;closePk();renderCal();return}if(!b)return;if(PKX==="d"){if(b.dataset.y)dy=+b.dataset.y;else dm=+b.dataset.m;closePk();renderDp();return}if(b.dataset.y)cy=+b.dataset.y;else cm=+b.dataset.m;closePk();renderCal()});
+document.getElementById("yr").onclick=()=>openPk("ym");
+document.getElementById("mt").onclick=()=>openPk("ym");
 document.getElementById("top").onclick=()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 const TB={tp:"vp",tc:"vc",tl:"vl",tq:"vq",ts:"vs"};
 Object.keys(TB).forEach(id=>document.getElementById(id).addEventListener("click",()=>{
@@ -597,7 +850,7 @@ const WDF=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday
 const I={
 ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진행률",sw:"장·절 표시",pgo:"지금 읽는 곳으로",s_cv:"책장 장·절 표시",cv_d:"진행률 카드와 장 칸에 장·절 수를 보여 줄지 골라 주세요.",cv_on:"표시",cv_off:"표시 안 함",
  note:"진행률은 절 수 기준이며, 절 수는 ESV 구분을 따릅니다. 새번역과는 일부 다를 수 있습니다.",
- prev_m:"이전 달",next_m:"다음 달",go:"새 플랜 정하기",add:"새 플랜 추가",back:"뒤로",done:"완료",top:"맨 위로",
+ prev_m:"이전 달",next_m:"다음 달",prev_y:"이전 해",next_y:"다음 해",go:"새 플랜 정하기",add:"새 플랜 추가",back:"뒤로",done:"완료",top:"맨 위로",
  pace:"플랜",pace_ph:"이름 입력",pace_aria:"플랜 이름",start:"시작일",target:"목표일",range:"읽을 범위",freq:"읽을 빈도",amt:"하루 분량",order:"읽을 순서",
  all:"전체",ot:"구약",nt:"신약",daily:"매일",d5:"주5일",d3:"주3일",other:"기타",tbd:"미정",c1:"1장",c3:"3장",c5:"5장",bible:"성경순",chrono:"연대순",pick:"목록 보기",
  fx1:"주",fx2:"일",ax2:"장",fx_aria:"주당 읽는 일수 (1~7)",ax_aria:"하루 읽는 장 수 (1~30)",
@@ -616,15 +869,15 @@ ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진�
  L_range:(a,b,days)=>`${a} ~ ${b}${days?` (${days}일)`:""}`,L_am:n=>`하루 ${n}장`,L_ab:x=>`하루 약 ${x}장`,
  L_diff:(d,n,early)=>`목표일 ${d}보다 ${n}일 ${early?"일찍":"늦게"} 완독`,
  o_b:"성경 순서",o_c:"연대 순서",o_r:"목록 보기",o_u:"순서 미정",r_all:"성경 전체",r_ot:"구약",r_nt:"신약",f_u:"빈도 미정",f_d:"매일",f_n:n=>`주${n}일`,
- otf:"구약성경",ntf:"신약성경",otfe:"Old Testament",ntfe:"New Testament",jump:n=>`${n}으로 이동`,
+ ot2:"구 약",nt2:"신 약",otf:"구약성경",ntf:"신약성경",otfe:"Old Testament",ntfe:"New Testament",jump:n=>`${n}으로 이동`,
  markall:"전체 읽음",clearall:"전체 해제",close:"닫기",
  cnt:(c,v)=>`${c}장 · ${v}절`,st1:(a,b)=>`구약 ${a}% · 신약 ${b}%`,st2:(c,tc,v,tv)=>`${c}/${tc}장 · ${v}/${tv}절`,chn:(c,tc)=>`${c}/${tc}장`,
  chu:"장",vu:"절",yr:y=>`${y}년`,dayaria:(m,d,r)=>`${m+1}월 ${d}일${r?", 읽음":""}`,dpd:(y,m,d)=>`${y}년 ${m+1}월 ${d}일`,
  pdate:(m,d,w,y)=>`${y}.${pad(m)}.${pad(d)}  ${["일","월","화","수","목","금","토"][w]}`,vref:v=>`${v[0]} · ${v[1]}`,
- s_lang:"언어",s_theme:"테마",s_ver:"버전",s_link:"책장·플랜 연동",q_go:"오늘 날짜로 이동",q_more:"더 보기",q_less:"접기",undo:"되돌리기",q_now:"오늘의 여정",q_days:(a,b)=>`${a}/${b}일`,q_prog:(n,t)=>`${t}일 중 ${n}일째`,q_ahead:n=>`${n}일 앞서 가고 있어요.`,q_onp:"딱 맞게 가고 있어요!",q_behind:n=>`${n}일 늦어졌어요.<br>천천히 따라가도 괜찮아요.`,r_fsz:"글씨 크기",g_esv:"영어 성경 (ESV)",r_esv:"ESV 연결",esv_save:"저장",esv_test:"연결 테스트",esv_vc:"절 수 확인 (ESV)",esv_copy:"결과 복사",esv_vc_run:(i,n)=>`절 수를 확인하고 있어요. (${i}/${n})`,esv_vc_done:(d,m)=>`확인했어요. 앱 표와 다른 장 ${d}곳`+(m?`, 확인 못 한 장 ${m}곳.`:"."),esv_copied:"복사했어요.",esv_clear:"삭제",esv_note:"ESV 키만 넣어 주세요 (Token 글자는 빼도 돼요). 이 기기의 브라우저에만 저장되고, 서버로 보내지 않아요. 개인 용도로만 쓰세요.",esv_ph:"ESV 키",esv_badurl:"https:// 로 시작하는 주소를 넣어 주세요",esv_set:"설정됨",esv_unset:"미설정",esv_ok:"연결됐어요.",esv_empty:"ESV 키를 입력해 주세요.",esv_saved:"저장했어요.",esv_cleared:"삭제했어요.",esv_wait:"확인 중이에요. 기다려 주세요.",esv_401:"키가 맞지 않아요. 다시 확인해 주세요.",esv_429:"요청 한도를 넘었어요. 잠시 후 다시 해 보세요.",esv_net:"요청을 보내지 못했어요. 이 화면에서 외부 요청이 막혔거나 인터넷 문제일 수 있어요.",r_bar:"하단 바 투명도",v_std:"기본",q_read:"읽음",q_un:"읽을말씀",q_un_e:"To Read",q_rd:"읽은말씀",q_rd_e:"Read",q_d:n=>`${n}일`,q_y:y=>`${y}년`,q_all:"모두 읽었어요.",q_nop:"플랜을 먼저 만들어 주세요.",q_t:"여정",bl_hint:"읽을 묶음을 순서대로 눌러 주세요. 여러 개를 고를 수 있어요.",bl_clear:"초기화",r_pick:n=>`선택한 ${n}권`,g0:"모세오경",g1:"역사서",g2:"시가서",g3:"대선지서",g4:"소선지서",g5:"복음서",g6:"역사서",g7:"서신서",g8:"예언서",g_acc:"계정",g_data:"데이터",g_noti:"알림",g_gen:"일반",g_bib:"성경",s_votd:"오늘의 말씀",vd1:"한 가지",vd2:"두 가지",v_fail:"ESV 본문을 불러오지 못했습니다.",g_plan:"연동",g_app:"앱",r_me:"나의 정보",r_sub:"구독 관리",r_exp:"내보내기",r_imp:"가져오기",r_sync:"동기화",r_rst:"초기화",r_nrd:"읽기 알림",r_nrep:"반복",r_ntime:"시간",v_daily:"매일",v_time:"오전 8:00",r_nvs:"오늘의 말씀 알림",r_link:"책장·플랜 연동",r_rec:"재계산",r_wk:"한 주의 시작",v_sun:"일요일",r_prv:"이전 말씀 개수",v_n1:"1개",v_mon:"월요일",g_disp:"화면",g_reg:"언어 및 지역",prv0:"없음",prvn:n=>`${n}개`,r_ver:"앱 버전",r_rate:"평가하기",r_priv:"개인정보 처리방침",r_ctc:"문의하기",tag_pgpc:"진행률·페이스",tag_pc:"페이스",tag_cl:"달력",pv_open:"일별 계획 보기",pv_t:"일별 계획표",pv_none:"계획을 만들 수 없어요. 목표일, 빈도, 분량을 확인해 주세요.",pv_ord:"연대순·목록 선택 순서는 준비 중이라 성경순으로 보여드려요.",exp_done:"백업 파일을 저장했어요.",rc_t:"다시 계산하기",rst_q:"모든 기록을 삭제할까요?",rst_b:"읽은 장, 달력 표시, 플랜이 모두 삭제돼요.<br>설정은 그대로 남고, 되돌릴 수 없어요.",rst_ok:"삭제",r_dchk:"문구 체크",d_m1:"−1일",d_t0:"오늘",d_p1:"+1일",d_bar:(t,o)=>`문구 체크 중 · ${t} (${o}일)`,priv_t:"개인정보 처리방침",priv_b:"회원가입도, 기록 전송도 없어요.<br>모든 기록은 이 기기 안에만 저장돼요.",priv_full:"전체 내용 보기",g_dev:"개발자",r_bkt:"백업 알림 띄워 보기",dev_lbl:"개발자 모드",rc_d:n=>`남은 ${n}장을 어떻게 나눌지 골라 주세요.`,rc_a:n=>`하루 분량 유지 (하루 ${n}장)`,rc_as:d=>`${d}에 다 읽어요.`,rc_b:d=>`완독일 유지 (${d})`,rc_b0:"완독일 유지",rc_bs:n=>`하루 ${n}장씩 읽어요.`,rc_bx_tbd:"목표일이 정해지지 않았어요.",rc_bx_past:"목표일이 지났어요.",rc_undo:"이전 계획으로 되돌리기",rc_none:"남은 장이 없어요.",rc_ok:"적용",rc_done:"계획을 다시 계산했어요.",rc_undone:"이전 계획으로 되돌렸어요.",r_bk:"백업 알림",bk_t:"백업할 때가 됐어요.",bk_b:"마지막 백업 후 30일이 지났어요.<br>백업 파일은 ‘다운로드’ 폴더에 두세요.<br>새로 백업하면 예전 파일은 지워 주세요.",bk_note:"설정 > 알림에서 백업 알림을 끄고 켤 수 있어요.",bk_yt:"1년 동안 백업하지 않았어요.",bk_yb:"마지막 백업 후 1년이 지났어요.<br>기록을 잃지 않도록 백업 파일을 만들어 두세요.",bk_later:"30일 뒤 다시 알림",bk_now:"지금 백업",imp_q:"가져오면 지금 기록이 백업 내용으로 바뀌어요. 계속할까요?",imp_bad:"백업 파일을 읽을 수 없어요.",pvd:(d,b)=>`${d}`,pv_chk:"읽음 표시",verL:[["RNKSV","새번역","새번역"],["KRV","개역한글","개역한글"]]},
+ s_lang:"언어",s_theme:"테마",s_ver:"버전",s_link:"책장·플랜 연동",q_go:"오늘 날짜로 이동",q_next:"다음 읽을 곳",p_new:"새 플랜",lk_on:"책장 연동",lk_off:"연동 안 함",pd_per:"기간",pd_rng:"범위",pd_frq:"빈도",pd_amt:"분량",pd_ord:"순서",pd_tgt:"목표일",rc_s:"다시 계산",pl_behind:n=>`${n}일 늦어졌어요.`,pl_start:d=>`${d}에 시작해요.`,q_today:"오늘",jch:(c,t)=>`${c} / ${t}장`,q_more:"더 보기",q_less:"접기",undo:"되돌리기",q_now:"오늘의 여정",q_days:(a,b)=>`${a}/${b}일`,q_prog:(n,t)=>`${t}일 중 ${n}일째`,q_ahead:n=>`${n}일 앞서 가고 있어요.`,q_onp:"딱 맞게 가고 있어요!",q_behind:n=>`${n}일 늦어졌어요.<br>천천히 따라가도 괜찮아요.`,r_fsz:"글씨 크기",g_esv:"영어 성경 (ESV)",r_esv:"ESV 연결",esv_save:"저장",esv_test:"연결 테스트",esv_vc:"절 수 확인 (ESV)",esv_copy:"결과 복사",esv_vc_run:(i,n)=>`절 수를 확인하고 있어요. (${i}/${n})`,esv_vc_done:(d,m)=>`확인했어요. 앱 표와 다른 장 ${d}곳`+(m?`, 확인 못 한 장 ${m}곳.`:"."),esv_copied:"복사했어요.",esv_clear:"삭제",esv_note:"ESV 키만 넣어 주세요 (Token 글자는 빼도 돼요). 이 기기의 브라우저에만 저장되고, 서버로 보내지 않아요. 개인 용도로만 쓰세요.",esv_ph:"ESV 키",esv_badurl:"https:// 로 시작하는 주소를 넣어 주세요",esv_set:"설정됨",esv_unset:"미설정",esv_ok:"연결됐어요.",esv_empty:"ESV 키를 입력해 주세요.",esv_saved:"저장했어요.",esv_cleared:"삭제했어요.",esv_wait:"확인 중이에요. 기다려 주세요.",esv_401:"키가 맞지 않아요. 다시 확인해 주세요.",esv_429:"요청 한도를 넘었어요. 잠시 후 다시 해 보세요.",esv_net:"요청을 보내지 못했어요. 이 화면에서 외부 요청이 막혔거나 인터넷 문제일 수 있어요.",r_bar:"하단 바 투명도",v_std:"기본",q_read:"읽음",q_un:"읽을말씀",q_un_e:"To Read",q_rd:"읽은말씀",q_rd_e:"Read",q_d:n=>`${n}일`,q_y:y=>`${y}년`,q_all:"모두 읽었어요.",q_nop:"플랜을 먼저 만들어 주세요.",q_t:"여정",bl_hint:"읽을 묶음을 순서대로 눌러 주세요. 여러 개를 고를 수 있어요.",bl_clear:"초기화",r_pick:n=>`선택한 ${n}권`,g0:"모세오경",g1:"역사서",g2:"시가서",g3:"대선지서",g4:"소선지서",g5:"복음서",g6:"역사서",g7:"서신서",g8:"예언서",g_acc:"계정",g_data:"데이터",g_noti:"알림",g_gen:"일반",g_bib:"성경",s_votd:"오늘의 말씀",vd1:"한 가지",vd2:"두 가지",v_fail:"ESV 본문을 불러오지 못했습니다.",g_plan:"연동",g_app:"앱",r_me:"나의 정보",r_sub:"구독 관리",r_exp:"내보내기",r_imp:"가져오기",r_sync:"동기화",r_rst:"초기화",r_nrd:"읽기 알림",r_nrep:"반복",r_ntime:"시간",v_daily:"매일",v_time:"오전 8:00",r_nvs:"오늘의 말씀 알림",r_link:"책장·플랜 연동",r_rec:"재계산",r_wk:"한 주의 시작",v_sun:"일요일",r_prv:"이전 말씀 개수",v_n1:"1개",v_mon:"월요일",g_disp:"화면",g_reg:"언어 및 지역",prv0:"없음",prvn:n=>`${n}개`,r_ver:"앱 버전",r_rate:"평가하기",r_priv:"개인정보 처리방침",r_ctc:"문의하기",tag_pgpc:"진행률·페이스",tag_pc:"페이스",tag_cl:"달력",pv_open:"일별 계획 보기",pv_t:"일별 계획표",pv_none:"계획을 만들 수 없어요. 목표일, 빈도, 분량을 확인해 주세요.",pv_ord:"연대순·목록 선택 순서는 준비 중이라 성경순으로 보여드려요.",exp_done:"백업 파일을 저장했어요.",rc_t:"다시 계산하기",rst_q:"모든 기록을 삭제할까요?",rst_b:"읽은 장, 달력 표시, 플랜이 모두 삭제돼요.<br>설정은 그대로 남고, 되돌릴 수 없어요.",rst_ok:"삭제",r_dchk:"문구 체크",d_m1:"−1일",d_t0:"오늘",d_p1:"+1일",d_bar:(t,o)=>`문구 체크 중 · ${t} (${o}일)`,priv_t:"개인정보 처리방침",priv_b:"회원가입도, 기록 전송도 없어요.<br>모든 기록은 이 기기 안에만 저장돼요.",priv_full:"전체 내용 보기",g_dev:"개발자",r_bkt:"백업 알림 띄워 보기",dev_lbl:"개발자 모드",rc_d:n=>`남은 ${n}장을 어떻게 나눌지 골라 주세요.`,rc_a:n=>`하루 분량 유지 (하루 ${n}장)`,rc_as:d=>`${d}에 다 읽어요.`,rc_b:d=>`완독일 유지 (${d})`,rc_b0:"완독일 유지",rc_bs:n=>`하루 ${n}장씩 읽어요.`,rc_bx_tbd:"목표일이 정해지지 않았어요.",rc_bx_past:"목표일이 지났어요.",rc_undo:"이전 계획으로 되돌리기",rc_none:"남은 장이 없어요.",rc_ok:"적용",rc_done:"계획을 다시 계산했어요.",rc_undone:"이전 계획으로 되돌렸어요.",r_bk:"백업 알림",bk_t:"백업할 때가 됐어요.",bk_b:"마지막 백업 후 30일이 지났어요.<br>백업 파일은 ‘다운로드’ 폴더에 두세요.<br>새로 백업하면 예전 파일은 지워 주세요.",bk_note:"설정 > 알림에서 백업 알림을 끄고 켤 수 있어요.",bk_yt:"1년 동안 백업하지 않았어요.",bk_yb:"마지막 백업 후 1년이 지났어요.<br>기록을 잃지 않도록 백업 파일을 만들어 두세요.",bk_later:"30일 뒤 다시 알림",bk_now:"지금 백업",imp_q:"가져오면 지금 기록이 백업 내용으로 바뀌어요. 계속할까요?",imp_bad:"백업 파일을 읽을 수 없어요.",pvd:(d,b)=>`${d}`,pv_chk:"읽음 표시",verL:[["RNKSV","새번역","새번역"],["KRV","개역한글","개역한글"]]},
 en:{tab_p:"Bookshelf",tab_c:"Calendar",tab_l:"Reading Plan",tab_s:"Settings",ttl:"Progress",sw:"Show Chapters and Verses",pgo:"Go to Current Reading",s_cv:"Chapters & Verses on Bookshelf",cv_d:"Choose whether Bookshelf shows chapter and verse counts.",cv_on:"Show",cv_off:"Hide",
  note:"Progress is measured by verse counts. Verse counts follow ESV versification and may differ slightly from other translations.",
- prev_m:"Previous month",next_m:"Next month",go:"Set a New Plan",add:"Add a New Plan",back:"Back",done:"Done",top:"Back to Top",
+ prev_m:"Previous month",next_m:"Next month",prev_y:"Previous year",next_y:"Next year",go:"Set a New Plan",add:"Add a New Plan",back:"Back",done:"Done",top:"Back to Top",
  pace:"Plan",pace_ph:"Enter name",pace_aria:"Plan name",start:"Start Date",target:"Target Date",range:"Range",freq:"Days per Week",amt:"Chapters per Day",order:"Order",
  all:"All",ot:"OT",nt:"NT",daily:"Daily",d5:"5 Days",d3:"3 Days",other:"Other",tbd:"TBD",c1:"1",c3:"3",c5:"5",bible:"Book",chrono:"Chrono",pick:"From List",
  fx1:"",fx2:"days",ax2:"",fx_aria:"Days per week (1-7)",ax_aria:"Chapters per day (1-30)",
@@ -643,12 +896,12 @@ en:{tab_p:"Bookshelf",tab_c:"Calendar",tab_l:"Reading Plan",tab_s:"Settings",ttl
  L_range:(a,b,days)=>`${a} ~ ${b}${days?` (${days} day${days>1?"s":""})`:""}`,L_am:n=>`${n} chapter${n>1?"s":""} a day`,L_ab:x=>`About ${x} chapters a day`,
  L_diff:(d,n,early)=>`Finishes ${n} day${n>1?"s":""} ${early?"before":"after"} the target date (${d})`,
  o_b:"Book Order",o_c:"Chronological Order",o_r:"From List",o_u:"Order TBD",r_all:"Whole Bible",r_ot:"Old Testament",r_nt:"New Testament",f_u:"Frequency TBD",f_d:"Daily",f_n:n=>`${n} days a week`,
- otf:"Old Testament",ntf:"New Testament",otfe:"",ntfe:"",jump:n=>`Go to ${n}`,
+ ot2:"OT",nt2:"NT",otf:"Old Testament",ntf:"New Testament",otfe:"",ntfe:"",jump:n=>`Go to ${n}`,
  markall:"Mark All",clearall:"Clear All",close:"Close",
  cnt:(c,v)=>`${c} chapters · ${v} verses`,st1:(a,b)=>`OT ${a}% · NT ${b}%`,st2:(c,tc,v,tv)=>`${c}/${tc} chapters · ${v}/${tv} verses`,chn:(c,tc)=>`${c}/${tc} chapters`,
  chu:"",vu:"v",yr:y=>`${y}`,dayaria:(m,d,r)=>`${MN[m]} ${d}${r?", read":""}`,dpd:(y,m,d)=>`${MN[m]} ${d}, ${y}`,
  pdate:(m,d,w,y)=>`${y}.${pad(m)}.${pad(d)}  ${WD[w]}`,vref:v=>`${v[1]}`,
- s_lang:"Language",s_theme:"Theme",s_ver:"Version",s_link:"Link Bookshelf & Plan",q_go:"Go to Today",q_more:"Show More",q_less:"Show Less",undo:"Undo",q_now:"Today's Journey",q_days:(a,b)=>`${a}/${b} days`,q_prog:(n,t)=>`${n} of ${t} days`,q_ahead:n=>`You're ${n} day${n>1?'s':''} ahead.`,q_onp:"You're right on pace!",q_behind:n=>`You're ${n} day${n>1?'s':''} behind.<br>Take your time.`,r_fsz:"Text Size",g_esv:"English Bible (ESV)",r_esv:"ESV Connection",esv_save:"Save",esv_test:"Test Connection",esv_vc:"Check Verse Counts (ESV)",esv_copy:"Copy Result",esv_vc_run:(i,n)=>`Checking verse counts. (${i}/${n})`,esv_vc_done:(d,m)=>`Done. ${d} chapters differ from the app table`+(m?`, ${m} could not be checked.`:"."),esv_copied:"Copied.",esv_clear:"Delete",esv_note:"Enter only the ESV key (the word Token is optional). It is stored only in this device's browser. For personal use only.",esv_ph:"ESV key",esv_badurl:"Enter an address starting with https://",esv_set:"Set",esv_unset:"Not set",esv_ok:"Connected.",esv_empty:"Enter the ESV key.",esv_saved:"Saved.",esv_cleared:"Deleted.",esv_wait:"Checking. Please wait.",esv_401:"The key was not accepted. Please check it.",esv_429:"Request limit reached. Try again shortly.",esv_net:"The request could not be sent. External requests may be blocked here, or there is a network problem.",r_bar:"Tab Bar Transparency",v_std:"Default",q_read:"Read",q_un:"To Read",q_un_e:"",q_rd:"Read",q_rd_e:"",q_d:n=>`${n} day${n>1?"s":""}`,q_y:y=>`${y}`,q_all:"All done.",q_nop:"Create a plan first.",q_t:"Journey",bl_hint:"Tap the groups in the order you want to read. You can pick more than one.",bl_clear:"Clear All",r_pick:n=>`${n} books selected`,g0:"Pentateuch",g1:"History",g2:"Poetry",g3:"Major Prophets",g4:"Minor Prophets",g5:"Gospels",g6:"History",g7:"Epistles",g8:"Prophecy",g_acc:"Account",g_data:"Data",g_noti:"Notifications",g_gen:"General",g_bib:"Bible",s_votd:"Verse of the Day",vd1:"One Version",vd2:"Two Versions",v_fail:"Couldn't load the ESV text.",g_plan:"Linking",g_app:"App",r_me:"My Info",r_sub:"Subscription",r_exp:"Export",r_imp:"Import",r_sync:"Sync",r_rst:"Reset",r_nrd:"Reading Reminder",r_nrep:"Repeat",r_ntime:"Time",v_daily:"Every day",v_time:"8:00 AM",r_nvs:"Verse of the Day Alert",r_link:"Link Bookshelf & Plan",r_rec:"Recalculate",r_wk:"Week Starts On",v_sun:"Sunday",r_prv:"Previous verses",v_n1:"1",v_mon:"Monday",g_disp:"Display",g_reg:"Language & Region",prv0:"None",prvn:n=>`${n}`,r_ver:"App Version",r_rate:"Rate",r_priv:"Privacy Policy",r_ctc:"Contact Us",tag_pgpc:"Progress · Pace",tag_pc:"Pace",tag_cl:"Calendar",pv_open:"Daily plan",pv_t:"Daily Schedule",pv_none:"Can't build a plan. Check the target date, frequency and amount.",pv_ord:"Chrono and list orders are coming soon, so this follows book order.",exp_done:"Backup file saved.",rc_t:"Recalculate",rst_q:"Delete all data?",rst_b:"Read chapters, calendar marks and plans will be deleted.<br>Your settings stay. This can't be undone.",rst_ok:"Delete",r_dchk:"Text Check",d_m1:"−1 Day",d_t0:"Today",d_p1:"+1 Day",d_bar:(t,o)=>`Text check · ${t} (${o} days)`,priv_t:"Privacy Policy",priv_b:"No sign-up. Nothing is sent to us.<br>All your records stay on this device.",priv_full:"Read Full Policy",g_dev:"Developer",r_bkt:"Show Backup Reminder",dev_lbl:"Developer Mode",rc_d:n=>`How should the ${n} chapter${n>1?"s":""} left be spread?`,rc_a:n=>`Keep ${n} Chapter${n>1?"s":""} a Day`,rc_as:d=>`You'll finish on ${d}.`,rc_b:d=>`Keep End Date (${d})`,rc_b0:"Keep End Date",rc_bs:n=>`You'll read ${n} chapter${n>1?"s":""} a day.`,rc_bx_tbd:"No end date is set.",rc_bx_past:"The end date has passed.",rc_undo:"Restore Previous Plan",rc_none:"No chapters left to read.",rc_ok:"Apply",rc_done:"Your plan has been recalculated.",rc_undone:"Your previous plan is back.",r_bk:"Backup Reminder",bk_t:"Time for a backup.",bk_b:"It's been 30 days since your last backup.<br>Save the new file to Downloads and delete the old one.",bk_note:"You can turn backup reminders on or off in Settings > Notifications.",bk_yt:"You haven't backed up in a year.",bk_yb:"It's been a year since your last backup.<br>Make a backup file so you don't lose your records.",bk_later:"Remind Me in 30 Days",bk_now:"Backup Now",imp_q:"Importing replaces your current records with the backup. Continue?",imp_bad:"Can't read this backup file.",pvd:(d,b)=>`${d}`,pv_chk:"Mark as Read",verL:[["KJV","King James Version","KJV"],["ESV","English Standard Version","ESV"],["NIV","New International Version","NIV"]]}};
+ s_lang:"Language",s_theme:"Theme",s_ver:"Version",s_link:"Link Bookshelf & Plan",q_go:"Go to Today",q_next:"Up Next",p_new:"New Plan",lk_on:"Bookshelf",lk_off:"Not Linked",pd_per:"Period",pd_rng:"Range",pd_frq:"Frequency",pd_amt:"Amount",pd_ord:"Order",pd_tgt:"Target",rc_s:"Recalculate",pl_behind:n=>`You\'re ${n} day${n>1?"s":""} behind.`,pl_start:d=>`Starts on ${d}.`,q_today:"Today",jch:(c,t)=>`${c} / ${t} chapters`,q_more:"Show More",q_less:"Show Less",undo:"Undo",q_now:"Today's Journey",q_days:(a,b)=>`${a}/${b} days`,q_prog:(n,t)=>`${n} of ${t} days`,q_ahead:n=>`You're ${n} day${n>1?'s':''} ahead.`,q_onp:"You're right on pace!",q_behind:n=>`You're ${n} day${n>1?'s':''} behind.<br>Take your time.`,r_fsz:"Text Size",g_esv:"English Bible (ESV)",r_esv:"ESV Connection",esv_save:"Save",esv_test:"Test Connection",esv_vc:"Check Verse Counts (ESV)",esv_copy:"Copy Result",esv_vc_run:(i,n)=>`Checking verse counts. (${i}/${n})`,esv_vc_done:(d,m)=>`Done. ${d} chapters differ from the app table`+(m?`, ${m} could not be checked.`:"."),esv_copied:"Copied.",esv_clear:"Delete",esv_note:"Enter only the ESV key (the word Token is optional). It is stored only in this device's browser. For personal use only.",esv_ph:"ESV key",esv_badurl:"Enter an address starting with https://",esv_set:"Set",esv_unset:"Not set",esv_ok:"Connected.",esv_empty:"Enter the ESV key.",esv_saved:"Saved.",esv_cleared:"Deleted.",esv_wait:"Checking. Please wait.",esv_401:"The key was not accepted. Please check it.",esv_429:"Request limit reached. Try again shortly.",esv_net:"The request could not be sent. External requests may be blocked here, or there is a network problem.",r_bar:"Tab Bar Transparency",v_std:"Default",q_read:"Read",q_un:"To Read",q_un_e:"",q_rd:"Read",q_rd_e:"",q_d:n=>`${n} day${n>1?"s":""}`,q_y:y=>`${y}`,q_all:"All done.",q_nop:"Create a plan first.",q_t:"Journey",bl_hint:"Tap the groups in the order you want to read. You can pick more than one.",bl_clear:"Clear All",r_pick:n=>`${n} books selected`,g0:"Pentateuch",g1:"History",g2:"Poetry",g3:"Major Prophets",g4:"Minor Prophets",g5:"Gospels",g6:"History",g7:"Epistles",g8:"Prophecy",g_acc:"Account",g_data:"Data",g_noti:"Notifications",g_gen:"General",g_bib:"Bible",s_votd:"Verse of the Day",vd1:"One Version",vd2:"Two Versions",v_fail:"Couldn't load the ESV text.",g_plan:"Linking",g_app:"App",r_me:"My Info",r_sub:"Subscription",r_exp:"Export",r_imp:"Import",r_sync:"Sync",r_rst:"Reset",r_nrd:"Reading Reminder",r_nrep:"Repeat",r_ntime:"Time",v_daily:"Every day",v_time:"8:00 AM",r_nvs:"Verse of the Day Alert",r_link:"Link Bookshelf & Plan",r_rec:"Recalculate",r_wk:"Week Starts On",v_sun:"Sunday",r_prv:"Previous verses",v_n1:"1",v_mon:"Monday",g_disp:"Display",g_reg:"Language & Region",prv0:"None",prvn:n=>`${n}`,r_ver:"App Version",r_rate:"Rate",r_priv:"Privacy Policy",r_ctc:"Contact Us",tag_pgpc:"Progress · Pace",tag_pc:"Pace",tag_cl:"Calendar",pv_open:"Daily plan",pv_t:"Daily Schedule",pv_none:"Can't build a plan. Check the target date, frequency and amount.",pv_ord:"Chrono and list orders are coming soon, so this follows book order.",exp_done:"Backup file saved.",rc_t:"Recalculate",rst_q:"Delete all data?",rst_b:"Read chapters, calendar marks and plans will be deleted.<br>Your settings stay. This can't be undone.",rst_ok:"Delete",r_dchk:"Text Check",d_m1:"−1 Day",d_t0:"Today",d_p1:"+1 Day",d_bar:(t,o)=>`Text check · ${t} (${o} days)`,priv_t:"Privacy Policy",priv_b:"No sign-up. Nothing is sent to us.<br>All your records stay on this device.",priv_full:"Read Full Policy",g_dev:"Developer",r_bkt:"Show Backup Reminder",dev_lbl:"Developer Mode",rc_d:n=>`How should the ${n} chapter${n>1?"s":""} left be spread?`,rc_a:n=>`Keep ${n} Chapter${n>1?"s":""} a Day`,rc_as:d=>`You'll finish on ${d}.`,rc_b:d=>`Keep End Date (${d})`,rc_b0:"Keep End Date",rc_bs:n=>`You'll read ${n} chapter${n>1?"s":""} a day.`,rc_bx_tbd:"No end date is set.",rc_bx_past:"The end date has passed.",rc_undo:"Restore Previous Plan",rc_none:"No chapters left to read.",rc_ok:"Apply",rc_done:"Your plan has been recalculated.",rc_undone:"Your previous plan is back.",r_bk:"Backup Reminder",bk_t:"Time for a backup.",bk_b:"It's been 30 days since your last backup.<br>Save the new file to Downloads and delete the old one.",bk_note:"You can turn backup reminders on or off in Settings > Notifications.",bk_yt:"You haven't backed up in a year.",bk_yb:"It's been a year since your last backup.<br>Make a backup file so you don't lose your records.",bk_later:"Remind Me in 30 Days",bk_now:"Backup Now",imp_q:"Importing replaces your current records with the backup. Continue?",imp_bad:"Can't read this backup file.",pvd:(d,b)=>`${d}`,pv_chk:"Mark as Read",verL:[["KJV","King James Version","KJV"],["ESV","English Standard Version","ESV"],["NIV","New International Version","NIV"]]}};
 const tr=(k,...a)=>{const v=(I[ST.lang]||I.ko)[k];return typeof v==="function"?v(...a):v};
 const VSEL={ko:1,en:0};
 function vdUI(){const p=PRIM[ST.lang],s2=vdGet();
@@ -660,7 +913,7 @@ function vdSet(c){ST.vd2={ko:"KJV",en:"",...(ST.vd2||{})};ST.vd2[ST.lang]=c;try{
 document.addEventListener("click",e=>{const n=e.target.closest("#vdn [data-vd]");if(n){if(n.dataset.vd==="1")vdSet("");else if(!vdGet()){const c=VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok()&&VER[c].l!==VER[PRIM[ST.lang]].l)||VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok());vdSet(c||"")}return}
  const b=e.target.closest("#so-v2 [data-v2]");if(b&&!b.disabled)vdSet(b.dataset.v2)});
 function verUI(){vdUI();const L=I[ST.lang].verL,sl=VSEL[ST.lang]||0;document.getElementById("svv").textContent=L[sl][2];document.getElementById("so-v").innerHTML=L.map((v,i)=>`<button data-ver="${i}" aria-pressed="${i===sl}"${i!==sl?" disabled":""}><span class="vtl"><i class="vtb">${v[0]}</i><span>${v[1]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button>`).join("")}
-const APPV="0.99",CONTACT="euntaestudio@gmail.com";
+const APPV="0.100",CONTACT="euntaestudio@gmail.com";
 function applyBar(){const t=Math.round(Math.min(100,Math.max(0,Number.isFinite(+ST.bt)?+ST.bt:50))/10)*10;document.documentElement.style.setProperty("--ba",(1-t/100).toFixed(2));document.documentElement.style.setProperty("--bb",Math.round(18-16*t/100)+"px");const i=document.getElementById("bat");if(i)i.value=t;document.getElementById("bav").textContent=t+"%";const l=document.getElementById("bat");if(l)l.setAttribute("aria-valuetext",t+"%")}
 document.getElementById("bat").addEventListener("input",e=>{ST.bt=+e.target.value;applyBar()});
 document.getElementById("bat").addEventListener("change",()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(x){}});
@@ -692,7 +945,7 @@ document.getElementById("vs").addEventListener("click",e=>{const b=e.target.clos
  else if("upd" in r.dataset)chkUpd();
  else if("ct" in r.dataset)openCt();
  else if("bkt" in r.dataset)bkPop(false,true);
- else if("rst" in r.dataset)showInfo(tr("rst_q")+"<br><br>"+tr("rst_b"),doReset,true,tr("rst_ok"),tr("cancel"),null,true);
+ else if("rst" in r.dataset){document.getElementById("rsb").innerHTML=tr("rst_b").replace("<br>"," ");rsp.classList.add("on")}
  else if("terms" in r.dataset)openDoc("terms.html");
  else if("priv" in r.dataset)openDoc("privacy.html");
  else if(r.id==="scv")openCv();
@@ -800,36 +1053,46 @@ const qcur=()=>PACES.find(x=>x.id===QID)||PACES.find(x=>x.main)||PACES[0];
 function renderQ(){
  const tb=document.getElementById("tq");tb.setAttribute("aria-label",tr("q_t"));
  const card=document.getElementById("qcard"),sel=document.getElementById("qsel");sel.hidden=true;sel.innerHTML="";
- if(!PACES.length){card.innerHTML=`<div class="fcard qnow"><p class="qnone">${tr("q_nop")}</p></div>`;return}
+ const HD=r=>`<div class="hd"><span class="hn">JOURNEY</span>${r||""}</div>`;
+ if(!PACES.length){card.innerHTML=`<section class="jh">${HD()}<p class="jnone">${tr("q_nop")}</p></section>`;return}
  const p=qcur();QID=p.id;
  const days=planDays(p);
- if(!days.length){card.innerHTML=`<div class="fcard qnow"><p class="qnone">${tr("pv_none")}</p></div>`;return}
+ const pi=PACES.indexOf(p),pnm=escH(paceTitle(p,pi));
+ const pcH=PACES.length>1?`<button class="jpn" id="qpn" aria-haspopup="listbox" aria-expanded="false"><span>${pnm}</span>${CHV(12)}</button><div class="qmenu" id="qmenu" role="listbox" hidden>${PACES.map((x,i)=>`<button role="option" data-q="${x.id}" aria-selected="${x.id===p.id}">${escH(paceTitle(x,i))}${x.id===p.id?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>':""}</button>`).join("")}</div>`:`<span class="jpn jpn1">${pnm}</span>`;
+ if(!days.length){card.innerHTML=`<section class="jh">${HD(`<div class="jpw">${pcH}</div>`)}<p class="jnone">${tr("pv_none")}</p></section>`;return}
  const wk=WD,un=[],rd=[];days.forEach(d=>(isDone(p,d)?rd:un).push(d));
- const row=(d,now)=>{const dn=isDone(p,d),dt=pdt(d.k),ln=passLines(d.ch);return `<div class="dr${now?" now":d.k===todayK?" today":""}${dn?" done":""}" data-k="${d.k}"><span class="dt"><b>${d.k.slice(8)}</b><span${dt.getDay()===0?' class="sun"':""}>${wk[dt.getDay()]}</span></span><span class="dp2"><small class="dy">Day ${String(d.n).padStart(2,"0")}</small><span class="pls">${ln.map((t,i)=>`<span class="pl">${t}${i<ln.length-1?",":""}</span>`).join("")}</span></span><button class="dc" data-dk="${d.k}" aria-pressed="${dn}" aria-label="${tr("pv_chk")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button></div>`};
- const jmp=(to,up)=>`<button class="jump" data-qto="${to}" aria-label="${tr("jump",to==="R"?tr("q_rd"):tr("q_un"))}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${up?'<path d="M3.5 10 8 5.5 12.5 10"/>':'<path d="M3.5 6 8 10.5 12.5 6"/>'}</svg></button>`;
- const chv='<svg class="chv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
+ const nx=un[0];
+ const row=d=>{const dn=isDone(p,d),dt=pdt(d.k),ln=passLines(d.ch),isN=nx&&d.k===nx.k,isT=d.k===todayK;
+  const tag=isN?`<span class="jtg n"> · ${tr("q_next")}</span>`:isT?`<span class="jtg"> · ${tr("q_today")}</span>`:"";
+  return `<div class="jr${isN?" nx":""}${dn?" done":""}" data-k="${d.k}"><span class="jdt"><b class="lt">${d.k.slice(8)}</b><span class="lt${dt.getDay()===0?" sun":""}">${wk[dt.getDay()]}</span></span><span class="jps"><span class="jdy lt">Day ${String(d.n).padStart(2,"0")}${tag}</span><span class="jpl">${ln.join(", ")}</span></span><button class="dc jc" data-dk="${d.k}" aria-pressed="${dn}" aria-label="${tr("pv_chk")}"><svg viewBox="0 0 25 25" aria-hidden="true"><circle cx="12.5" cy="12.5" r="11.75"/><path d="M8 12.8l3.2 3.2L17 10"/></svg></button></div>`};
+ const jmp=(to,up)=>`<button class="jump jjp" data-qto="${to}" aria-label="${tr("jump",to==="R"?tr("q_rd"):tr("q_un"))}">${up?CHU(18):CHV(18)}</button>`;
  const monOf=arr=>{const m=[];arr.forEach(d=>{const ym=d.k.slice(0,7),l=m[m.length-1];if(l&&l.ym===ym)l.d.push(d);else m.push({ym,d:[d]})});return m};
  if(!QOPEN)QOPEN=new Set();
  const um=monOf(un),rm=monOf(rd);
  if(um.length&&!um.slice(0,QMORE.has("U")?um.length:2).some(m=>QOPEN.has("U:"+m.ym)))QOPEN.add("U:"+um[0].ym);
  const sec=(key,mon)=>{const more=QMORE.has(key),lim=more?mon.length:2;let h="",py=null;
-  mon.slice(0,lim).forEach(m=>{const y=m.ym.slice(0,4);if(y!==py)h+=`<div class="qy">${tr("q_y",y)}</div>`;py=y;h+=`<details class="qg" data-g="${key}:${m.ym}"${QOPEN.has(key+":"+m.ym)?" open":""}><summary><span>${mLab(+m.ym.slice(5)-1)}</span>${chv}</summary><div class="qb">${m.d.map(d=>row(d)).join("")}</div></details>`});
-  if(mon.length>2)h+=`<button class="qmore" data-more="${key}">${more?tr("q_less"):tr("q_more")}<svg viewBox="0 0 16 16" aria-hidden="true">${more?'<path d="M3.5 10 8 5.5 12.5 10"/>':'<path d="M3.5 6 8 10.5 12.5 6"/>'}</svg></button>`;
+  mon.slice(0,lim).forEach(m=>{const y=m.ym.slice(0,4),op=QOPEN.has(key+":"+m.ym);if(y!==py)h+=`<div class="jy">${tr("q_y",y)}</div>`;py=y;h+=`<details class="jg" data-g="${key}:${m.ym}"${op?" open":""}><summary><span>${mLab(+m.ym.slice(5)-1)}</span><i class="jcv">${CHV(15)}</i></summary><div class="jb">${m.d.map(row).join("")}</div></details>`});
+  if(mon.length>2)h+=`<button class="qmore jmo" data-more="${key}"><span>${more?tr("q_less"):tr("q_more")}</span>${more?CHU(12):CHV(12)}</button>`;
   return h};
- const nx=un[0],pi=PACES.indexOf(p),pnm=escH(paceTitle(p,pi));
- const chvS='<svg class="qcv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
  const dueTo=days.filter(d=>d.k<=todayK).length,dueY=days.filter(d=>d.k<todayK).length,dn=rd.length;
  const msg=dn>=dueTo?(dn>dueTo?tr("q_ahead",dn-dueTo):tr("q_onp")):dn>=dueY?tr("q_onp"):tr("q_behind",dueY-dn);
- let tile,pas;
- if(nx){const dt=pdt(nx.k);tile=`<div class="qtile"><div class="qm">${mLab(dt.getMonth())}</div><div class="qdd">${nx.k.slice(8)}</div><div class="qw"><span${dt.getDay()===0?' class="sun"':""}>${wk[dt.getDay()]}</span><i></i>Day ${String(nx.n).padStart(2,"0")}</div></div>`;pas=passLines(nx.ch).map(t=>{const i=t.lastIndexOf(" ");return `<div>${t.slice(0,i)} <span class="nw">${t.slice(i+1)}</span></div>`}).join("")}
- else{tile=`<div class="qtile"><div class="qm">&nbsp;</div><div class="qdd"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></div><div class="qw">&nbsp;</div></div>`;pas=`<div>${tr("q_all")}</div>`}
- const pcH=PACES.length>1?`<button class="qpn" id="qpn" aria-haspopup="listbox" aria-expanded="false">${pnm}${chvS}</button><div class="qmenu" id="qmenu" role="listbox" hidden>${PACES.map((x,i)=>`<button role="option" data-q="${x.id}" aria-selected="${x.id===p.id}">${escH(paceTitle(x,i))}${x.id===p.id?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>':""}</button>`).join("")}</div>`:`<span class="qpn1">${pnm}</span>`;
- let h=`<section class="sum qnow">${tile}<div class="qpace">${pcH}</div><div class="stats"><div class="ttl qpas">${pas}</div><div class="pc">${tr("q_prog",nx?nx.n:days.length,days.length)}</div><div class="qmsg">${msg}</div></div></section><div class="tg qtg"><button class="qgo" id="qgo"><span>${tr("q_go")}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div>`;
- if(un.length)h+=`<section id="qsU"><div class="lv1"><b class="ln">${tr("q_un")}</b><em class="le">${tr("q_un_e")}</em>${rd.length?jmp("R",false):""}</div><div class="ql">${sec("U",um)}</div></section>`;
- if(rd.length)h+=`<section id="qsR"><div class="lv1"><b class="ln">${tr("q_rd")}</b><em class="le">${tr("q_rd_e")}</em>${un.length?jmp("U",true):""}</div><div class="ql">${sec("R",rm)}</div></section>`;
- card.innerHTML=h;alignQgo();fitQ();requestAnimationFrame(fitQ)}
-function fitQ(){const L=[...document.querySelectorAll(".qnow .qpas>div")];if(!L.length)return;const stq=L[0].closest(".stats");L.forEach(e=>e.style.removeProperty("font-size"));let sz=null;L.forEach(e=>e.classList.remove("wr"));for(const s of [18,15]){if(L.every(e=>e.scrollWidth<=e.clientWidth+.5))break;sz=s;L.forEach(e=>e.style.setProperty("font-size",s+"px","important"))}if(sz&&!L.every(e=>e.scrollWidth<=e.clientWidth+.5))L.forEach(e=>e.classList.add("wr"));if(stq)stq.classList.toggle("l1",L.length===1&&!L[0].classList.contains("wr"))}
+ const tc=days.reduce((n,d)=>n+d.ch.length,0),rc=rd.reduce((n,d)=>n+d.ch.length,0),pc=pctOf(p);
+ let top;
+ if(nx){const dt=pdt(nx.k),ko=passLinesL(nx.ch,"ko"),en=passLinesL(nx.ch,"en"),ttl=ST.lang==="en"?en:ko;
+  top=`<div class="j1 lt">DAY</div><div class="j2 lt">${ST.lang==="en"?"":en.join("<br>")}</div><div class="j5 lt">${nx.k.slice(5).replace("-",".")} ${ST.lang==="en"?WD[dt.getDay()]:DN[dt.getDay()]}</div><div class="j3 lt">${String(nx.n).padStart(2,"0")}</div><h1 class="j4">${ttl.map((t,i)=>i?`<span>${t}</span>`:t).join("")}</h1><div class="j6">${msg}</div>`}
+ else top=`<div class="j1 lt">DAY</div><div class="j2 lt"></div><div class="j5 lt"></div><div class="j3 lt">${String(days.length).padStart(2,"0")}</div><h1 class="j4">${tr("q_all")}</h1><div class="j6"></div>`;
+ let h=`<section class="jh">${HD(`<div class="jpw">${pcH}</div>`)}<div class="jgr">${top}</div><div class="jbar"><i style="width:${Math.min(100,pc)}%"></i></div><div class="jnum"><span>${tr("q_prog",nx?nx.n:days.length,days.length)} · <span class="lt">${tr("jch",fmt(rc),fmt(tc))}</span></span><span class="lt">${pc.toFixed(1)}%</span></div></section><div class="jgw"><button class="jgo" id="qgo">${tr("q_go")}</button></div>`;
+ if(un.length)h+=`<section id="qsU" class="js"><div class="lv1 jl"><h2>${tr("q_un")}</h2>${tr("q_un_e")?`<i class="je lt">${tr("q_un_e")}</i>`:""}${rd.length?jmp("R",false):""}</div><div class="ql">${sec("U",um)}</div></section>`;
+ if(rd.length)h+=`<section id="qsR" class="js"><div class="lv1 jl"><h2>${tr("q_rd")}</h2>${tr("q_rd_e")?`<i class="je lt">${tr("q_rd_e")}</i>`:""}${un.length?jmp("U",true):""}</div><div class="ql">${sec("R",rm)}</div></section>`;
+ card.innerHTML=h;fitQ();requestAnimationFrame(fitQ)}
+function passLinesL(ch,lg){const g=[];ch.forEach(([b,i])=>{const l=g[g.length-1];if(l&&l.b===b&&l.z===i-1)l.z=i;else g.push({b,a:i,z:i})});
+ const bk=[];g.forEach(x=>{const r=x.a===x.z?`${x.a+1}`:`${x.a+1}–${x.z+1}`,l=bk[bk.length-1];if(l&&l.b===x.b)l.r.push(r);else bk.push({b:x.b,r:[r]})});
+ return bk.map(x=>lg==="en"?`${D[x.b][1]} ${x.r.join(", ")}`:`${D[x.b][0]} ${x.r.join(", ")}장`)}
+/* 여정 큰 제목: 한 줄에 안 들어가면 30 → 25 → 20 */
+function fitQ(){const h=document.querySelector("#qcard .j4");if(!h)return;h.style.fontSize="";for(const s of [25,20]){if(!fitOver(h))break;h.style.fontSize=s+"px"}}
+function fitOver(h){const r=document.createRange();let o=false;[...h.childNodes].forEach(n=>{r.selectNodeContents(n);const c=r.getClientRects();const lines=new Set([...c].map(x=>Math.round(x.top)));if(lines.size>1)o=true});return o}
 addEventListener("resize",()=>fitQ());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitQ());
+const CHV=()=>'<svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',CHU=()=>'<svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6l4 4"/></svg>';
 function alignQgo(){const g=document.getElementById("qgo");if(!g)return;g.style.width="";return;const lab=document.querySelector("#vp .tg span");if(!lab)return;const t=document.createElement("span");t.textContent=lab.textContent;t.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font-size:13px";document.getElementById("vq").appendChild(t);const w=t.getBoundingClientRect().width;t.remove();g.style.width=(w+10+42)+"px"}
 const EK="bible-esv-key";
 const lsG=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}};
@@ -867,7 +1130,7 @@ document.getElementById("qcard").addEventListener("click",e=>{
  if(e.target.closest("#qgo")){const p=qcur();if(!p)return;const days=planDays(p),d=days.find(x=>x.k>=todayK)||days[days.length-1];if(!d)return;
   const key=isDone(p,d)?"R":"U",ym=d.k.slice(0,7),mons=[...new Set(days.filter(x=>(isDone(p,x)?"R":"U")===key).map(x=>x.k.slice(0,7)))];
   if(!QOPEN)QOPEN=new Set();if(mons.indexOf(ym)>=2)QMORE.add(key);QOPEN.add(key+":"+ym);renderQ();
-  const r=document.querySelector(`#qcard .ql .dr[data-k="${d.k}"]`);if(!r)return;
+  const r=document.querySelector(`#qcard .ql [data-k="${d.k}"]`);if(!r)return;
   const y=r.getBoundingClientRect().top+scrollY-96;window.scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
  const b=e.target.closest(".dc");if(!b)return;const p=qcur();if(!p)return;const d=planDays(p).find(x=>x.k===b.dataset.dk);if(!d)return;const was=isDone(p,d);
  if(linked(p)){d.ch.forEach(([bk,i])=>{S[bk]=S[bk]||{};if(was)delete S[bk][i];else{S[bk][i]=1;setLast(bk,i)}});save();update()}else{PD[p.id]=PD[p.id]||{};if(was)delete PD[p.id][d.k];else PD[p.id][d.k]=1;savePD()}
@@ -894,10 +1157,19 @@ function paceLines(p){
 const ICS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>',ICG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
 const ICR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15"/></svg>';
 const ICE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l.8-4.2L16.6 4l3.4 3.4L8.2 19.2 4 20zM14.2 6.4l3.4 3.4"/></svg>',ICD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4h5v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>';
+/* 읽기 계획 카드의 한 줄 상태 (여정 응원 문구의 첫 줄과 같은 기준) */
+function planMsg(p){const days=planDays(p);if(!days.length)return "";const rd=days.filter(d=>isDone(p,d)).length;if(rd>=days.length)return tr("q_all");
+ if(p.start>todayK&&!rd)return tr("pl_start",dot(p.start));
+ const dueTo=days.filter(d=>d.k<=todayK).length,dueY=days.filter(d=>d.k<todayK).length;
+ return rd>=dueTo?(rd>dueTo?tr("q_ahead",rd-dueTo):tr("q_onp")):rd>=dueY?tr("q_onp"):tr("pl_behind",dueY-rd)}
 function renderPlan(){
  const has=PACES.length>0,multi=PACES.length>1;
  document.getElementById("go").hidden=has;document.getElementById("pcs").hidden=!has;document.getElementById("padd").hidden=!has;vlm.classList.toggle("has",has);
- document.getElementById("pcs").innerHTML=PACES.map((p,i)=>`<section class="psc" data-id="${p.id}"><div class="pth"><h3>${escH(paceTitle(p,i))}<button class="rd${p.main?" on":""}" data-set="${p.id}" aria-pressed="${!!p.main}" aria-label="${p.main?tr("main_off"):tr("main_on")}"><i></i></button></h3>${multi?`<button class="ib grip" data-drag="${p.id}" aria-label="${tr("drag")}">${ICG}</button>`:""}</div><div class="pmid">${(L=>`<div class="psum">${L.map((t,j)=>`<div${j===0||j===L.wide?' class="w"':""}>${t}</div>`).join("")}</div>${dnH(p,L.length-1-(L.wide?1:0))}`)(paceLines(p))}</div><div class="pact"><button class="ib" data-rc="${p.id}" aria-label="${tr("rc_t")}">${ICR}</button><button class="ib" data-edit="${p.id}" aria-label="${tr("edit")}">${ICE}</button><button class="ib del" data-del="${p.id}" aria-label="${tr("del")}">${ICD}</button></div></section>`).join("");
+ document.getElementById("pnew").hidden=!has;
+ const DT=[tr("pd_per"),tr("pd_rng"),tr("pd_frq"),tr("pd_amt"),tr("pd_ord")];
+ document.getElementById("pcs").innerHTML=PACES.map((p,i)=>{const L=paceLines(p),lk=linked(p),v=pctOf(p),st=planMsg(p);
+  const rows=L.map((t,j)=>j===L.wide?`<dt>${tr("pd_tgt")}</dt><dd>${t}</dd>`:`<dt>${DT[j]||""}</dt><dd>${j===0?t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>'):t}</dd>`).join("");
+  return `<section class="psc pl2" data-id="${p.id}"><div class="pth2"><span class="pno lt">${String(i+1).padStart(2,"0")}</span><h2>${escH(paceTitle(p,i))}</h2><button class="pchip${lk?" on":""}" data-set="${p.id}" aria-pressed="${!!p.main}" aria-label="${p.main?tr("main_off"):tr("main_on")}">${lk?tr("lk_on"):tr("lk_off")}</button>${multi?`<button class="ib grip" data-drag="${p.id}" aria-label="${tr("drag")}">${ICG}</button>`:""}</div><dl class="pdl">${rows}</dl><div class="pbar${lk?"":" off"}"><i style="width:${v}%"></i></div><div class="pst"><span>${st}</span><span class="lt${lk?" on":""}">${v.toFixed(1)}%</span></div><div class="pft"><div><button class="plk" data-rc="${p.id}">${tr("rc_s")}</button><i></i><button class="plk" data-edit="${p.id}">${tr("edit")}</button><i></i><button class="plk del" data-del="${p.id}">${tr("del")}</button></div></div></section>`}).join("");
 }
 let HIST=[],LASTP=null,HT=0,UNDOING=false;
 function fillPl(){
@@ -941,7 +1213,7 @@ function showInfo(t,cb,cancel,okL,noL,noCb,dng){document.getElementById("inft").
 const cancelInfo=()=>{inf.classList.remove("on");INFCB=null;const f=INFNO;INFNO=null;if(f)f()};document.getElementById("infno").onclick=cancelInfo;
 const okInfo=()=>{inf.classList.remove("on");const f=INFCB;INFCB=null;if(f)f()};
 document.getElementById("infok").onclick=okInfo;
-document.getElementById("padb").onclick=()=>showInfo(tr("add_tip"),()=>openForm(),true);
+document.getElementById("padb").onclick=()=>showInfo(tr("add_tip"),()=>openForm(),true);document.getElementById("pnew").onclick=()=>showInfo(tr("add_tip"),()=>openForm(),true);
 wip.addEventListener("click",()=>wip.classList.remove("on"));
 const note=document.getElementById("note");function showNote(t){document.getElementById("notet").textContent=t;note.classList.add("on")}note.addEventListener("click",()=>note.classList.remove("on"));
 document.getElementById("pcs").addEventListener("click",e=>{
